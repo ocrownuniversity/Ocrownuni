@@ -506,13 +506,71 @@ ul{list-style:none;}
         <button onclick="showPage('about')" class="btn-primary-gold">Discover Our Story</button>
       </div>
       <div>
-        <div class="about-img-main">
-          <div class="campus-illustration">
-            <div class="ci-building ci-left"></div>
-            <div class="ci-building ci-right"></div>
-            <div class="ci-building ci-main"></div>
-            <div class="ci-path"></div>
-          </div>
+        <div class="about-img-main" style="padding:0;background:none;">
+          <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0C1A3D"/><stop offset="100%" stop-color="#1E3272"/></linearGradient>
+              <linearGradient id="gndG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162550"/><stop offset="100%" stop-color="#0C1A3D"/></linearGradient>
+              <radialGradient id="moonG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(201,168,76,0.25)"/><stop offset="100%" stop-color="rgba(201,168,76,0)"/></radialGradient>
+              <filter id="glw"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="520" height="400" fill="url(#skyG)"/>
+            <circle cx="40" cy="30" r="1.2" fill="#C9A84C" opacity=".7"/><circle cx="90" cy="15" r=".8" fill="white" opacity=".5"/><circle cx="150" cy="40" r="1" fill="white" opacity=".4"/><circle cx="210" cy="20" r="1.2" fill="#C9A84C" opacity=".6"/><circle cx="320" cy="35" r=".9" fill="white" opacity=".5"/><circle cx="400" cy="18" r="1.1" fill="white" opacity=".4"/><circle cx="460" cy="45" r=".8" fill="#C9A84C" opacity=".7"/><circle cx="480" cy="25" r="1" fill="white" opacity=".5"/><circle cx="70" cy="55" r=".7" fill="white" opacity=".35"/><circle cx="350" cy="12" r=".9" fill="white" opacity=".45"/>
+            <circle cx="430" cy="55" r="40" fill="url(#moonG)"/>
+            <circle cx="430" cy="55" r="18" fill="#fdf5d0" opacity=".9" filter="url(#glw)"/>
+            <circle cx="440" cy="48" r="14" fill="#1E3272"/>
+            <ellipse cx="100" cy="280" rx="150" ry="60" fill="#162550" opacity=".6"/>
+            <ellipse cx="420" cy="285" rx="140" ry="55" fill="#162550" opacity=".5"/>
+            <rect x="0" y="295" width="520" height="105" fill="url(#gndG)"/>
+            <polygon points="220,295 300,295 320,395 200,395" fill="#1a2e5a" opacity=".8"/>
+            <line x1="260" y1="295" x2="260" y2="395" stroke="#C9A84C" stroke-width="1" stroke-dasharray="6,8" opacity=".4"/>
+            <rect x="55" y="210" width="110" height="85" fill="#162550" stroke="#C9A84C" stroke-width="1" opacity=".95"/>
+            <polygon points="45,212 175,212 165,185 55,185" fill="#0C1A3D" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="68" y="222" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="95" y="222" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="122" y="222" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/>
+            <rect x="68" y="254" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="95" y="254" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="122" y="254" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/>
+            <rect x="95" y="272" width="22" height="23" rx="2" fill="#C9A84C" opacity=".35"/>
+            <rect x="355" y="205" width="115" height="90" fill="#162550" stroke="#C9A84C" stroke-width="1" opacity=".95"/>
+            <polygon points="345,207 480,207 470,178 355,178" fill="#0C1A3D" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="368" y="218" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="396" y="218" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="424" y="218" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/>
+            <rect x="368" y="250" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="396" y="250" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="424" y="250" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/>
+            <rect x="396" y="267" width="22" height="28" rx="2" fill="#C9A84C" opacity=".35"/>
+            <rect x="155" y="175" width="210" height="120" fill="#1E3272" stroke="#C9A84C" stroke-width="1.5"/>
+            <rect x="170" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/><rect x="204" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/><rect x="246" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3" filter="url(#glw)"/><rect x="292" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/><rect x="326" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/>
+            <rect x="170" y="228" width="24" height="26" rx="3" fill="#C9A84C" opacity=".22"/><rect x="204" y="228" width="24" height="26" rx="3" fill="#C9A84C" opacity=".22"/><rect x="326" y="228" width="24" height="26" rx="3" fill="#C9A84C" opacity=".22"/>
+            <rect x="237" y="240" width="46" height="55" rx="4" fill="#0C1A3D" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M237,255 Q260,230 283,255" fill="#C9A84C" opacity=".2" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="260" y1="240" x2="260" y2="295" stroke="#C9A84C" stroke-width=".8" opacity=".4"/>
+            <polygon points="140,176 380,176 370,148 150,148" fill="#162550" stroke="#C9A84C" stroke-width="1.5"/>
+            <text x="260" y="168" text-anchor="middle" font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#C9A84C" letter-spacing="2" opacity=".9">OCROWN</text>
+            <line x1="170" y1="172" x2="350" y2="172" stroke="#C9A84C" stroke-width=".8" opacity=".5"/>
+            <rect x="185" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="215" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="293" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="323" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="182" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/><rect x="212" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/><rect x="290" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/><rect x="320" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/>
+            <rect x="222" y="110" width="76" height="42" rx="2" fill="#162550" stroke="#C9A84C" stroke-width="1.2"/>
+            <rect x="230" y="117" width="12" height="16" rx="2" fill="#C9A84C" opacity=".25"/><rect x="249" y="117" width="12" height="16" rx="2" fill="#C9A84C" opacity=".25"/><rect x="278" y="117" width="12" height="16" rx="2" fill="#C9A84C" opacity=".25"/>
+            <path d="M215,112 Q260,62 305,112 Z" fill="#1E3272" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M232,112 Q248,82 260,75" stroke="#C9A84C" stroke-width=".7" fill="none" opacity=".45"/><path d="M288,112 Q272,82 260,75" stroke="#C9A84C" stroke-width=".7" fill="none" opacity=".45"/><path d="M260,112 L260,75" stroke="#C9A84C" stroke-width=".7" opacity=".45"/>
+            <rect x="254" y="62" width="12" height="14" rx="2" fill="#1E3272" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="260" y1="30" x2="260" y2="62" stroke="#C9A84C" stroke-width="1.5"/>
+            <polygon points="260,30 290,38 260,46" fill="#C9A84C" opacity=".9" filter="url(#glw)"/>
+            <rect x="128" y="268" width="7" height="28" rx="2" fill="#0d1f3d"/><ellipse cx="131" cy="256" rx="18" ry="22" fill="#0e2240" stroke="#C9A84C" stroke-width=".5" opacity=".8"/><ellipse cx="131" cy="248" rx="14" ry="17" fill="#162550" opacity=".9"/>
+            <rect x="148" y="272" width="6" height="24" rx="2" fill="#0d1f3d"/><ellipse cx="151" cy="261" rx="15" ry="18" fill="#0e2240" opacity=".8"/>
+            <rect x="362" y="268" width="7" height="28" rx="2" fill="#0d1f3d"/><ellipse cx="365" cy="256" rx="18" ry="22" fill="#0e2240" stroke="#C9A84C" stroke-width=".5" opacity=".8"/><ellipse cx="365" cy="248" rx="14" ry="17" fill="#162550" opacity=".9"/>
+            <rect x="382" y="272" width="6" height="24" rx="2" fill="#0d1f3d"/><ellipse cx="385" cy="261" rx="15" ry="18" fill="#0e2240" opacity=".8"/>
+            <line x1="200" y1="295" x2="200" y2="330" stroke="#C9A84C" stroke-width="2"/><circle cx="200" cy="295" r="4" fill="#C9A84C" opacity=".9" filter="url(#glw)"/>
+            <line x1="320" y1="295" x2="320" y2="330" stroke="#C9A84C" stroke-width="2"/><circle cx="320" cy="295" r="4" fill="#C9A84C" opacity=".9" filter="url(#glw)"/>
+            <ellipse cx="200" cy="298" rx="22" ry="6" fill="#C9A84C" opacity=".1"/><ellipse cx="320" cy="298" rx="22" ry="6" fill="#C9A84C" opacity=".1"/>
+            <rect x="215" y="292" width="90" height="5" rx="1" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".7"/>
+            <rect x="225" y="289" width="70" height="4" rx="1" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".7"/>
+            <rect x="235" y="286" width="50" height="4" rx="1" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".7"/>
+            <line x1="155" y1="195" x2="365" y2="195" stroke="#C9A84C" stroke-width=".8" opacity=".4"/>
+            <line x1="155" y1="233" x2="365" y2="233" stroke="#C9A84C" stroke-width=".6" opacity=".3"/>
+            <rect x="370" y="330" width="115" height="45" rx="6" fill="#C9A84C" opacity=".95"/>
+            <text x="427" y="349" text-anchor="middle" font-family="Cinzel,serif" font-size="10" font-weight="700" fill="#0C1A3D" letter-spacing="1">EST. 2010</text>
+            <text x="427" y="365" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#0C1A3D" opacity=".75">Ibadan, Nigeria</text>
+          </svg>
         </div>
       </div>
     </div>
@@ -706,13 +764,71 @@ ul{list-style:none;}
         <p style="color:var(--text-mid);line-height:1.8;">Over the years, we have expanded from 3 founding faculties to 12 fully accredited faculties, offering over 100 programs from undergraduate to doctoral levels.</p>
       </div>
       <div>
-        <div class="about-img-main" style="height:380px;border-radius:16px;">
-          <div class="campus-illustration">
-            <div class="ci-building ci-left"></div>
-            <div class="ci-building ci-right"></div>
-            <div class="ci-building ci-main"></div>
-            <div class="ci-path"></div>
-          </div>
+        <div class="about-img-main" style="padding:0;background:none;">
+          <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0C1A3D"/><stop offset="100%" stop-color="#1E3272"/></linearGradient>
+              <linearGradient id="gndG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#162550"/><stop offset="100%" stop-color="#0C1A3D"/></linearGradient>
+              <radialGradient id="moonG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(201,168,76,0.25)"/><stop offset="100%" stop-color="rgba(201,168,76,0)"/></radialGradient>
+              <filter id="glw"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="520" height="400" fill="url(#skyG)"/>
+            <circle cx="40" cy="30" r="1.2" fill="#C9A84C" opacity=".7"/><circle cx="90" cy="15" r=".8" fill="white" opacity=".5"/><circle cx="150" cy="40" r="1" fill="white" opacity=".4"/><circle cx="210" cy="20" r="1.2" fill="#C9A84C" opacity=".6"/><circle cx="320" cy="35" r=".9" fill="white" opacity=".5"/><circle cx="400" cy="18" r="1.1" fill="white" opacity=".4"/><circle cx="460" cy="45" r=".8" fill="#C9A84C" opacity=".7"/><circle cx="480" cy="25" r="1" fill="white" opacity=".5"/><circle cx="70" cy="55" r=".7" fill="white" opacity=".35"/><circle cx="350" cy="12" r=".9" fill="white" opacity=".45"/>
+            <circle cx="430" cy="55" r="40" fill="url(#moonG)"/>
+            <circle cx="430" cy="55" r="18" fill="#fdf5d0" opacity=".9" filter="url(#glw)"/>
+            <circle cx="440" cy="48" r="14" fill="#1E3272"/>
+            <ellipse cx="100" cy="280" rx="150" ry="60" fill="#162550" opacity=".6"/>
+            <ellipse cx="420" cy="285" rx="140" ry="55" fill="#162550" opacity=".5"/>
+            <rect x="0" y="295" width="520" height="105" fill="url(#gndG)"/>
+            <polygon points="220,295 300,295 320,395 200,395" fill="#1a2e5a" opacity=".8"/>
+            <line x1="260" y1="295" x2="260" y2="395" stroke="#C9A84C" stroke-width="1" stroke-dasharray="6,8" opacity=".4"/>
+            <rect x="55" y="210" width="110" height="85" fill="#162550" stroke="#C9A84C" stroke-width="1" opacity=".95"/>
+            <polygon points="45,212 175,212 165,185 55,185" fill="#0C1A3D" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="68" y="222" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="95" y="222" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="122" y="222" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/>
+            <rect x="68" y="254" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="95" y="254" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="122" y="254" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/>
+            <rect x="95" y="272" width="22" height="23" rx="2" fill="#C9A84C" opacity=".35"/>
+            <rect x="355" y="205" width="115" height="90" fill="#162550" stroke="#C9A84C" stroke-width="1" opacity=".95"/>
+            <polygon points="345,207 480,207 470,178 355,178" fill="#0C1A3D" stroke="#C9A84C" stroke-width="1"/>
+            <rect x="368" y="218" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="396" y="218" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/><rect x="424" y="218" width="18" height="22" rx="2" fill="#C9A84C" opacity=".25"/>
+            <rect x="368" y="250" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="396" y="250" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/><rect x="424" y="250" width="18" height="22" rx="2" fill="#C9A84C" opacity=".2"/>
+            <rect x="396" y="267" width="22" height="28" rx="2" fill="#C9A84C" opacity=".35"/>
+            <rect x="155" y="175" width="210" height="120" fill="#1E3272" stroke="#C9A84C" stroke-width="1.5"/>
+            <rect x="170" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/><rect x="204" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/><rect x="246" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3" filter="url(#glw)"/><rect x="292" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/><rect x="326" y="188" width="24" height="28" rx="3" fill="#C9A84C" opacity=".3"/>
+            <rect x="170" y="228" width="24" height="26" rx="3" fill="#C9A84C" opacity=".22"/><rect x="204" y="228" width="24" height="26" rx="3" fill="#C9A84C" opacity=".22"/><rect x="326" y="228" width="24" height="26" rx="3" fill="#C9A84C" opacity=".22"/>
+            <rect x="237" y="240" width="46" height="55" rx="4" fill="#0C1A3D" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M237,255 Q260,230 283,255" fill="#C9A84C" opacity=".2" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="260" y1="240" x2="260" y2="295" stroke="#C9A84C" stroke-width=".8" opacity=".4"/>
+            <polygon points="140,176 380,176 370,148 150,148" fill="#162550" stroke="#C9A84C" stroke-width="1.5"/>
+            <text x="260" y="168" text-anchor="middle" font-family="Cinzel,serif" font-size="9" font-weight="700" fill="#C9A84C" letter-spacing="2" opacity=".9">OCROWN</text>
+            <line x1="170" y1="172" x2="350" y2="172" stroke="#C9A84C" stroke-width=".8" opacity=".5"/>
+            <rect x="185" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="215" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="293" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="323" y="148" width="12" height="175" rx="3" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".8" opacity=".9"/>
+            <rect x="182" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/><rect x="212" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/><rect x="290" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/><rect x="320" y="146" width="18" height="5" rx="1" fill="#C9A84C" opacity=".7"/>
+            <rect x="222" y="110" width="76" height="42" rx="2" fill="#162550" stroke="#C9A84C" stroke-width="1.2"/>
+            <rect x="230" y="117" width="12" height="16" rx="2" fill="#C9A84C" opacity=".25"/><rect x="249" y="117" width="12" height="16" rx="2" fill="#C9A84C" opacity=".25"/><rect x="278" y="117" width="12" height="16" rx="2" fill="#C9A84C" opacity=".25"/>
+            <path d="M215,112 Q260,62 305,112 Z" fill="#1E3272" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M232,112 Q248,82 260,75" stroke="#C9A84C" stroke-width=".7" fill="none" opacity=".45"/><path d="M288,112 Q272,82 260,75" stroke="#C9A84C" stroke-width=".7" fill="none" opacity=".45"/><path d="M260,112 L260,75" stroke="#C9A84C" stroke-width=".7" opacity=".45"/>
+            <rect x="254" y="62" width="12" height="14" rx="2" fill="#1E3272" stroke="#C9A84C" stroke-width="1"/>
+            <line x1="260" y1="30" x2="260" y2="62" stroke="#C9A84C" stroke-width="1.5"/>
+            <polygon points="260,30 290,38 260,46" fill="#C9A84C" opacity=".9" filter="url(#glw)"/>
+            <rect x="128" y="268" width="7" height="28" rx="2" fill="#0d1f3d"/><ellipse cx="131" cy="256" rx="18" ry="22" fill="#0e2240" stroke="#C9A84C" stroke-width=".5" opacity=".8"/><ellipse cx="131" cy="248" rx="14" ry="17" fill="#162550" opacity=".9"/>
+            <rect x="148" y="272" width="6" height="24" rx="2" fill="#0d1f3d"/><ellipse cx="151" cy="261" rx="15" ry="18" fill="#0e2240" opacity=".8"/>
+            <rect x="362" y="268" width="7" height="28" rx="2" fill="#0d1f3d"/><ellipse cx="365" cy="256" rx="18" ry="22" fill="#0e2240" stroke="#C9A84C" stroke-width=".5" opacity=".8"/><ellipse cx="365" cy="248" rx="14" ry="17" fill="#162550" opacity=".9"/>
+            <rect x="382" y="272" width="6" height="24" rx="2" fill="#0d1f3d"/><ellipse cx="385" cy="261" rx="15" ry="18" fill="#0e2240" opacity=".8"/>
+            <line x1="200" y1="295" x2="200" y2="330" stroke="#C9A84C" stroke-width="2"/><circle cx="200" cy="295" r="4" fill="#C9A84C" opacity=".9" filter="url(#glw)"/>
+            <line x1="320" y1="295" x2="320" y2="330" stroke="#C9A84C" stroke-width="2"/><circle cx="320" cy="295" r="4" fill="#C9A84C" opacity=".9" filter="url(#glw)"/>
+            <ellipse cx="200" cy="298" rx="22" ry="6" fill="#C9A84C" opacity=".1"/><ellipse cx="320" cy="298" rx="22" ry="6" fill="#C9A84C" opacity=".1"/>
+            <rect x="215" y="292" width="90" height="5" rx="1" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".7"/>
+            <rect x="225" y="289" width="70" height="4" rx="1" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".7"/>
+            <rect x="235" y="286" width="50" height="4" rx="1" fill="#1a2e5a" stroke="#C9A84C" stroke-width=".7"/>
+            <line x1="155" y1="195" x2="365" y2="195" stroke="#C9A84C" stroke-width=".8" opacity=".4"/>
+            <line x1="155" y1="233" x2="365" y2="233" stroke="#C9A84C" stroke-width=".6" opacity=".3"/>
+            <rect x="370" y="330" width="115" height="45" rx="6" fill="#C9A84C" opacity=".95"/>
+            <text x="427" y="349" text-anchor="middle" font-family="Cinzel,serif" font-size="10" font-weight="700" fill="#0C1A3D" letter-spacing="1">EST. 2010</text>
+            <text x="427" y="365" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#0C1A3D" opacity=".75">Ibadan, Nigeria</text>
+          </svg>
         </div>
       </div>
     </div>
@@ -1262,23 +1378,691 @@ ul{list-style:none;}
 
 <!-- ===================== PAGE: PORTAL ===================== -->
 <div class="page" id="page-portal">
-  <div class="portal-section">
-    <div class="portal-card">
-      <div class="portal-icon">🎓</div>
-      <h2>OCROWN University Student Portal</h2>
-      <p>Access your complete student dashboard — pay fees, check results, view your academic profile, and manage your academic life all in one secure platform.</p>
-      <div class="portal-features">
-        <div class="pf-item">📊 Dashboard</div>
-        <div class="pf-item">💳 Pay School Fees</div>
-        <div class="pf-item">📋 Check Results</div>
-        <div class="pf-item">👤 Admin Panel</div>
-        <div class="pf-item">🔐 Secure Login</div>
-        <div class="pf-item">📱 Firebase Auth</div>
-      </div>
-      <button class="portal-btn-main" onclick="openPortal()">🔐 Launch Student Portal</button>
-      <p class="portal-note">The portal opens in a new tab and uses your existing credentials. Powered by Firebase Authentication + Paystack.</p>
+
+<!-- ══════════════════════════════════════════════════════
+     FULL STUDENT PORTAL — Embedded inline
+     Firebase Auth + Paystack + Admin Panel
+══════════════════════════════════════════════════════ -->
+<style>
+/* Portal-specific styles scoped inside page-portal */
+#page-portal{font-family:'Inter',sans-serif;}
+#page-portal *,#page-portal *::before,#page-portal *::after{box-sizing:border-box;}
+#page-portal :root{}
+.p-hidden{display:none!important;}
+#p-loading-screen{position:fixed;inset:0;background:#8B0000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9998;}
+.p-loading-crest{font-size:64px;margin-bottom:16px;animation:p-pulse 1.5s ease-in-out infinite;}
+@keyframes p-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.p-loading-text{color:#C9A84C;font-family:'Playfair Display',serif;font-size:24px;font-weight:800;letter-spacing:.05em;}
+.p-loading-sub{color:rgba(255,255,255,.5);font-size:13px;margin-top:6px;}
+/* AUTH */
+#p-auth-screen{min-height:100vh;display:flex;align-items:stretch;}
+.p-auth-left{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;background:linear-gradient(160deg,#6B0000,#8B0000,#a50000);position:relative;overflow:hidden;}
+.p-auth-left::before{content:'';position:absolute;inset:0;opacity:.05;background-image:repeating-linear-gradient(45deg,#C9A84C 0,#C9A84C 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.p-auth-left-content{position:relative;z-index:1;text-align:center;color:#fff;max-width:360px;}
+.p-uni-crest{width:100px;height:100px;margin:0 auto 24px;background:linear-gradient(135deg,#C9A84C,#e8c76a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 8px 32px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.2);}
+.p-auth-uni-name{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;line-height:1.2;margin-bottom:6px;}
+.p-auth-uni-sub{font-size:13px;color:rgba(255,255,255,.65);}
+.p-auth-motto{font-family:'Playfair Display',serif;font-style:italic;color:#e8c76a;font-size:15px;margin-top:20px;padding:12px 20px;border:1px solid rgba(201,168,76,.4);border-radius:6px;}
+.p-auth-contact{margin-top:28px;font-size:12px;color:rgba(255,255,255,.5);line-height:2.2;}
+.p-auth-right{width:460px;background:#fff;display:flex;align-items:center;justify-content:center;padding:48px 40px;}
+.p-auth-card{width:100%;}
+.p-auth-card h2{font-family:'Playfair Display',serif;font-size:26px;color:#8B0000;font-weight:800;margin-bottom:4px;}
+.p-auth-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#6b5c40;font-weight:700;margin-bottom:20px;display:block;}
+.p-auth-card>p{color:#6b5c40;font-size:13px;margin-bottom:28px;}
+.p-form-group{margin-bottom:16px;}
+.p-form-group label{font-size:12px;color:#6b5c40;text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block;margin-bottom:5px;}
+.p-input-wrap{position:relative;}
+.p-input-wrap input{width:100%;background:#fff;border:1.5px solid #e0d5c5;color:#1a1208;border-radius:6px;padding:10px 14px 10px 42px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;}
+.p-input-wrap input:focus{border-color:#8B0000;box-shadow:0 0 0 3px rgba(139,0,0,.08);}
+.p-input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#6b5c40;font-size:15px;pointer-events:none;}
+.p-auth-error{color:#8B0000;font-size:13px;margin-top:6px;min-height:18px;font-weight:500;}
+.p-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:6px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;transition:all .2s;}
+.p-btn-primary{background:linear-gradient(135deg,#8B0000,#a50000);color:#fff;box-shadow:0 2px 8px rgba(139,0,0,.3);}
+.p-btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(139,0,0,.35);}
+.p-btn-gold{background:linear-gradient(135deg,#C9A84C,#e8c76a);color:#3a2a00;}
+.p-btn-outline{background:transparent;border:1.5px solid #e0d5c5;color:#6b5c40;}
+.p-btn-outline:hover{border-color:#8B0000;color:#8B0000;}
+.p-btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important;}
+.p-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:p-spin .6s linear infinite;display:inline-block;}
+@keyframes p-spin{to{transform:rotate(360deg);}}
+.p-divider{border:none;border-top:1px solid #e0d5c5;margin:20px 0;}
+.p-auth-footer{margin-top:16px;text-align:center;font-size:13px;color:#6b5c40;}
+.p-auth-footer a{color:#8B0000;cursor:pointer;font-weight:600;}
+/* PORTAL LAYOUT */
+#p-student-portal,#p-admin-portal{display:flex;min-height:100vh;}
+.p-sidebar{width:270px;background:#8B0000;display:flex;flex-direction:column;position:fixed;top:74px;left:0;bottom:0;z-index:90;overflow-y:auto;}
+.p-sidebar-header{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,.1);}
+.p-sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.p-sidebar-crest{width:38px;height:38px;background:linear-gradient(135deg,#C9A84C,#e8c76a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.p-sidebar-uni-name{font-family:'Playfair Display',serif;font-size:13px;font-weight:800;color:#fff;line-height:1.3;}
+.p-sidebar-uni-sub{font-size:10px;color:rgba(255,255,255,.45);}
+.p-student-card{background:rgba(255,255,255,.08);border-radius:6px;padding:14px;border:1px solid rgba(255,255,255,.1);}
+.p-avatar-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#C9A84C,#e8c76a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:16px;color:#8B0000;margin-bottom:8px;}
+.p-sidebar-name{font-weight:600;font-size:14px;color:#fff;}
+.p-sidebar-matric{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;}
+.p-sidebar-nav{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:2px;}
+.p-nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);padding:10px 8px 5px;font-weight:700;}
+.p-nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:6px;cursor:pointer;color:rgba(255,255,255,.65);font-weight:500;font-size:13px;transition:all .18s;user-select:none;}
+.p-nav-item:hover{background:rgba(255,255,255,.1);color:#fff;}
+.p-nav-item.p-active{background:#C9A84C;color:#8B0000;font-weight:700;}
+.p-nav-icon{font-size:16px;width:20px;text-align:center;}
+.p-sidebar-footer{padding:14px 10px;border-top:1px solid rgba(255,255,255,.1);}
+.p-main{margin-left:270px;flex:1;display:flex;flex-direction:column;min-height:calc(100vh - 74px);background:#f8f5f0;}
+.p-topbar{height:60px;background:#fff;border-bottom:3px solid #C9A84C;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:74px;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.p-topbar-title{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#8B0000;}
+.p-session-badge{font-size:12px;color:#6b5c40;background:#fdf9f3;padding:4px 10px;border-radius:20px;border:1px solid #e0d5c5;margin-left:12px;}
+.p-content{padding:28px 24px;flex:1;}
+.p-section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.p-section-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:#8B0000;}
+.p-section-sub{color:#6b5c40;font-size:13px;margin-top:3px;}
+.p-section-bar{width:40px;height:3px;background:#C9A84C;border-radius:2px;margin-top:6px;}
+.p-panel{background:#fff;border:1px solid #e0d5c5;border-radius:10px;padding:24px;box-shadow:0 2px 16px rgba(139,0,0,.08);}
+.p-panel-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#8B0000;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.p-panel-title::before{content:'';display:block;width:4px;height:18px;background:#C9A84C;border-radius:2px;flex-shrink:0;}
+/* WELCOME */
+.p-welcome-banner{background:linear-gradient(135deg,#6B0000 0%,#8B0000 100%);border-radius:10px;padding:28px 32px;margin-bottom:22px;display:flex;align-items:center;gap:20px;box-shadow:0 8px 40px rgba(139,0,0,.15);position:relative;overflow:hidden;}
+.p-welcome-banner::after{content:'👑';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:90px;opacity:.08;}
+.p-avatar-lg{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#C9A84C,#e8c76a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:24px;color:#8B0000;flex-shrink:0;border:3px solid rgba(255,255,255,.25);}
+.p-welcome-text h2{font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:800;}
+.p-welcome-text p{color:rgba(255,255,255,.65);font-size:13px;margin-top:3px;}
+.p-session-pill{background:rgba(201,168,76,.2);color:#e8c76a;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-top:8px;display:inline-block;border:1px solid rgba(201,168,76,.3);}
+/* INFO CARDS */
+.p-info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;margin-bottom:22px;}
+.p-info-card{background:#fff;border:1px solid #e0d5c5;border-radius:10px;padding:18px;box-shadow:0 2px 16px rgba(139,0,0,.08);border-left:4px solid #C9A84C;transition:transform .2s,box-shadow .2s;}
+.p-info-card:hover{transform:translateY(-2px);box-shadow:0 8px 40px rgba(139,0,0,.15);}
+.p-info-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b5c40;margin-bottom:6px;font-weight:700;}
+.p-info-value{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#8B0000;}
+/* FEES */
+.p-fee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;margin-bottom:22px;}
+.p-fee-card{background:#fff;border:1px solid #e0d5c5;border-radius:10px;padding:20px;box-shadow:0 2px 16px rgba(139,0,0,.08);}
+.p-fee-card.p-highlight{border-top:4px solid #8B0000;}
+.p-fee-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6b5c40;margin-bottom:8px;font-weight:700;}
+.p-fee-value{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:#8B0000;}
+.p-pay-row{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px 20px;background:#fff;border-radius:10px;border:1px solid #e0d5c5;flex-wrap:wrap;box-shadow:0 2px 16px rgba(139,0,0,.08);}
+/* STATUS */
+.p-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;}
+.p-paid{background:rgba(45,122,79,.12);color:#2d7a4f;border:1px solid rgba(45,122,79,.25);}
+.p-unpaid{background:rgba(139,0,0,.1);color:#8B0000;border:1px solid rgba(139,0,0,.2);}
+/* TABLE */
+.p-table-wrap{overflow-x:auto;}
+.p-table{width:100%;border-collapse:collapse;}
+.p-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;border-bottom:2px solid #e0d5c5;background:#fdf9f3;white-space:nowrap;}
+.p-table td{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,.05);font-size:13px;vertical-align:middle;}
+.p-table tbody tr:hover td{background:rgba(139,0,0,.02);}
+.p-table .p-empty{text-align:center;color:#6b5c40;padding:32px;}
+.p-mono{font-family:'Courier New',monospace;font-size:13px;}
+/* GRADES */
+.p-grade{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:800;}
+.p-g-A{background:rgba(45,122,79,.15);color:#2d7a4f;}.p-g-B{background:rgba(26,95,122,.15);color:#1a5f7a;}
+.p-g-C{background:rgba(201,168,76,.2);color:#7a5c00;}.p-g-D{background:rgba(200,100,0,.15);color:#c86400;}
+.p-g-E{background:rgba(139,0,0,.1);color:#8B0000;}.p-g-F{background:rgba(139,0,0,.2);color:#6B0000;}
+/* RESULTS */
+.p-result-card{background:#fff;border:1px solid #e0d5c5;border-radius:10px;margin-bottom:18px;overflow:hidden;box-shadow:0 2px 16px rgba(139,0,0,.08);}
+.p-result-sem{background:#8B0000;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:#fff;flex-wrap:wrap;gap:8px;}
+.p-gpa-badge{background:#C9A84C;color:#8B0000;padding:3px 12px;border-radius:20px;font-size:13px;font-weight:800;}
+.p-remark{background:rgba(255,255,255,.15);color:#fff;padding:3px 10px;border-radius:20px;font-size:12px;border:1px solid rgba(255,255,255,.2);}
+.p-result-footer{padding:12px 20px;background:#fdf9f3;border-top:1px solid #e0d5c5;display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:#6b5c40;}
+.p-result-footer strong{color:#8B0000;}
+.p-empty-state{text-align:center;padding:60px 20px;color:#6b5c40;}
+/* ADMIN */
+.p-admin-stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px;margin-bottom:28px;}
+.p-admin-stat{background:#fff;border:1px solid #e0d5c5;border-radius:10px;padding:24px;box-shadow:0 2px 16px rgba(139,0,0,.08);border-top:4px solid #8B0000;}
+.p-admin-stat.p-gold-top{border-top-color:#C9A84C;}
+.p-admin-stat.p-green-top{border-top-color:#2d7a4f;}
+.p-admin-stat-icon{font-size:28px;margin-bottom:10px;}
+.p-admin-stat-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:#8B0000;}
+.p-admin-stat-label{color:#6b5c40;font-size:13px;margin-top:3px;}
+.p-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.p-form-grp{margin-bottom:14px;}
+.p-form-grp label{font-size:12px;color:#6b5c40;text-transform:uppercase;letter-spacing:.06em;font-weight:600;display:block;margin-bottom:5px;}
+.p-form-grp input,.p-form-grp select,.p-form-grp textarea{width:100%;background:#fff;border:1.5px solid #e0d5c5;color:#1a1208;border-radius:6px;padding:10px 14px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .2s;}
+.p-form-grp input:focus,.p-form-grp select:focus{border-color:#8B0000;box-shadow:0 0 0 3px rgba(139,0,0,.08);}
+/* MODAL */
+.p-modal-bg{position:fixed;inset:0;background:rgba(26,18,8,.65);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.p-modal{background:#fff;border-radius:10px;padding:32px;width:100%;max-width:500px;box-shadow:0 8px 40px rgba(139,0,0,.15);}
+.p-modal h3{font-family:'Playfair Display',serif;font-size:20px;color:#8B0000;margin-bottom:20px;}
+.p-modal-footer{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;}
+/* TOAST */
+#p-toasts{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.p-toast{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:6px;color:#fff;font-size:14px;font-weight:500;min-width:260px;transform:translateX(120%);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 40px rgba(139,0,0,.15);}
+.p-toast.p-show{transform:translateX(0);opacity:1;}
+.p-toast-ok{background:linear-gradient(135deg,#2d7a4f,#3a9e67);}
+.p-toast-err{background:linear-gradient(135deg,#8B0000,#a50000);}
+.p-toast-info{background:linear-gradient(135deg,#1a5f7a,#2980b9);}
+/* ANNOUNCEMENT */
+.p-notice{background:#fdf5e0;border:1px solid #C9A84C;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;gap:12px;}
+.p-quick{display:flex;gap:12px;flex-wrap:wrap;}
+.p-btn-icon{background:#fdf9f3;border:1.5px solid #e0d5c5;color:#6b5c40;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;font-family:'Inter',sans-serif;}
+.p-btn-icon:hover{background:#8B0000;color:#fff;border-color:#8B0000;}
+/* PORTAL FOOTER */
+.p-footer{background:#8B0000;color:rgba(255,255,255,.55);text-align:center;padding:16px;font-size:12px;line-height:1.8;}
+.p-footer strong{color:#C9A84C;}
+@media(max-width:768px){
+  .p-sidebar{top:56px;transform:translateX(-100%);transition:transform .3s;}
+  .p-sidebar.p-open{transform:translateX(0);}
+  .p-main{margin-left:0;}
+  .p-topbar{top:56px;}
+  .p-auth-left{display:none;}
+  .p-auth-right{width:100%;padding:32px 24px;}
+  .p-form-row,.p-form-row{grid-template-columns:1fr;}
+  .p-info-grid,.p-fee-grid,.p-admin-stat-grid{grid-template-columns:1fr 1fr;}
+  .p-content{padding:16px 14px;}
+}
+@media(max-width:480px){.p-info-grid,.p-fee-grid,.p-admin-stat-grid{grid-template-columns:1fr;}}
+</style>
+
+<div id="p-toasts"></div>
+
+<!-- LOADING -->
+<div id="p-loading" class="p-hidden">
+  <div id="p-loading-screen">
+    <div class="p-loading-crest">👑</div>
+    <div class="p-loading-text">OCROWN UNIVERSITY</div>
+    <div class="p-loading-sub">Loading Student Portal...</div>
+  </div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="p-auth" class="p-hidden" style="min-height:calc(100vh - 74px);">
+  <div class="p-auth-left">
+    <div class="p-auth-left-content">
+      <div class="p-uni-crest">👑</div>
+      <div class="p-auth-uni-name">OCROWN<br/>UNIVERSITY</div>
+      <div class="p-auth-uni-sub">Alakia, Ibadan, Oyo State, Nigeria · Est. 2010</div>
+      <div class="p-auth-motto">"Truth, Excellence &amp; Service to Humanity"</div>
+      <div class="p-auth-contact">📞 +234 708 095 1392<br/>✉ info@ocrownuniversity.edu.ng<br/>🌐 www.ocrownuniversity.edu.ng<br/>📍 OCROWN Estate, Alakia, Ibadan</div>
     </div>
   </div>
+  <div class="p-auth-right">
+    <div class="p-auth-card">
+      <span class="p-auth-label">Student Information Portal</span>
+      <h2>Sign In</h2>
+      <p>Enter your registered email address or matric number and password to access your portal.</p>
+      <form id="p-login-form">
+        <div class="p-form-group">
+          <label>Email Address or Matric Number</label>
+          <div class="p-input-wrap"><span class="p-input-icon">👤</span><input type="text" id="p-identifier" placeholder="e.g. OCU/2024/001 or email@gmail.com" required/></div>
+        </div>
+        <div class="p-form-group">
+          <label>Password</label>
+          <div class="p-input-wrap"><span class="p-input-icon">🔒</span><input type="password" id="p-password" placeholder="Enter your password" required/></div>
+        </div>
+        <div id="p-login-err" class="p-auth-error"></div>
+        <button type="submit" id="p-login-btn" class="p-btn p-btn-primary" style="width:100%;justify-content:center;margin-top:8px;padding:13px;">Sign In to Portal</button>
+      </form>
+      <hr class="p-divider"/>
+      <div class="p-auth-footer"><a id="p-forgot-link">Forgot your password?</a> &nbsp;·&nbsp; Support: <strong>+234 708 095 1392</strong></div>
+      <div style="margin-top:20px;padding:12px 14px;background:#fdf9f3;border-radius:6px;border:1px solid #e0d5c5;font-size:12px;color:#6b5c40;text-align:center;line-height:1.8;">🔒 This portal is secured by OCROWN UNIVERSITY ICT Directorate.<br/>Unauthorized access is prohibited.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div id="p-forgot-modal" class="p-modal-bg p-hidden">
+  <div class="p-modal">
+    <h3>🔑 Reset Password</h3>
+    <p style="font-size:13px;color:#6b5c40;margin-bottom:20px;">Enter your registered email to receive a password reset link.</p>
+    <form id="p-forgot-form">
+      <div class="p-form-grp"><label>Registered Email Address</label><input type="email" id="p-forgot-email" placeholder="Enter your email" required/></div>
+      <div class="p-modal-footer"><button type="button" id="p-close-forgot" class="p-btn p-btn-outline">Cancel</button><button type="submit" class="p-btn p-btn-primary">Send Reset Link</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ══ STUDENT PORTAL ══ -->
+<div id="p-student-portal" class="p-hidden" style="min-height:calc(100vh - 74px);">
+  <!-- Mobile topbar -->
+  <div style="display:none;height:56px;background:#8B0000;border-bottom:3px solid #C9A84C;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:74px;z-index:100;" id="p-mobile-top">
+    <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">👑</span><span style="font-family:'Playfair Display',serif;font-weight:800;color:#fff;font-size:14px;">OCROWN UNIVERSITY</span></div>
+    <button id="p-ham" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;">☰</button>
+  </div>
+  <aside class="p-sidebar" id="p-student-sidebar">
+    <div class="p-sidebar-header">
+      <div class="p-sidebar-logo"><div class="p-sidebar-crest">👑</div><div><div class="p-sidebar-uni-name">OCROWN UNIVERSITY</div><div class="p-sidebar-uni-sub">Student Portal</div></div></div>
+      <div class="p-student-card"><div class="p-avatar-circle p-s-initials">S</div><div class="p-sidebar-name" id="p-sidebar-name">—</div><div class="p-sidebar-matric" id="p-sidebar-matric">—</div></div>
+    </div>
+    <nav class="p-sidebar-nav">
+      <div class="p-nav-label">Navigation</div>
+      <div class="p-nav-item p-active" data-psec="dashboard"><span class="p-nav-icon">🏠</span> Dashboard</div>
+      <div class="p-nav-item" data-psec="payments"><span class="p-nav-icon">💳</span> Fees &amp; Payments</div>
+      <div class="p-nav-item" data-psec="results"><span class="p-nav-icon">📋</span> Academic Results</div>
+    </nav>
+    <div class="p-sidebar-footer"><button class="p-btn p-btn-outline p-logout-btn" style="width:100%;justify-content:center;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2);font-size:13px;">⬅ Sign Out</button></div>
+  </aside>
+  <div class="p-main">
+    <div class="p-topbar"><div style="display:flex;align-items:center;"><div class="p-topbar-title" id="p-topbar-title">Dashboard</div><div class="p-session-badge">2024/2025 Session</div></div><button class="p-btn p-btn-outline p-logout-btn" style="padding:7px 14px;font-size:13px;">Sign Out</button></div>
+    <div class="p-content">
+      <!-- DASHBOARD -->
+      <div id="p-sec-dashboard" class="p-portal-section">
+        <div class="p-welcome-banner"><div class="p-avatar-lg p-s-initials">S</div><div class="p-welcome-text"><h2>Welcome, <span id="p-dash-name">Student</span></h2><p>OCROWN University Student Information Portal · 2024/2025</p><div class="p-session-pill">📅 2024/2025 Academic Session</div></div></div>
+        <div class="p-notice"><div style="font-size:20px;margin-top:1px;">📢</div><div><div style="font-weight:700;font-size:14px;color:#8B0000;margin-bottom:2px;">University Notice</div><div style="font-size:13px;color:#6b5c40;">All students are advised to clear outstanding fees before examinations. Contact Bursary: <strong>+234 708 095 1392</strong></div></div></div>
+        <div class="p-info-grid">
+          <div class="p-info-card"><div style="font-size:20px;margin-bottom:8px;">🎫</div><div class="p-info-label">Matric Number</div><div class="p-info-value" id="p-dash-matric" style="font-size:15px;">—</div></div>
+          <div class="p-info-card"><div style="font-size:20px;margin-bottom:8px;">🏛️</div><div class="p-info-label">Faculty</div><div class="p-info-value" id="p-dash-faculty" style="font-size:13px;">—</div></div>
+          <div class="p-info-card"><div style="font-size:20px;margin-bottom:8px;">📚</div><div class="p-info-label">Department</div><div class="p-info-value" id="p-dash-dept" style="font-size:13px;">—</div></div>
+          <div class="p-info-card"><div style="font-size:20px;margin-bottom:8px;">🎓</div><div class="p-info-label">Current Level</div><div class="p-info-value" id="p-dash-level">—</div></div>
+          <div class="p-info-card"><div style="font-size:20px;margin-bottom:8px;">📧</div><div class="p-info-label">Email</div><div class="p-info-value" id="p-dash-email" style="font-size:12px;word-break:break-all;">—</div></div>
+        </div>
+        <div style="margin-top:4px;"><div class="p-section-title" style="margin-bottom:8px;">Quick Access</div><div class="p-section-bar" style="margin-bottom:16px;"></div></div>
+        <div class="p-quick"><button class="p-btn p-btn-primary" onclick="pShowSec('payments');pLoadPayments()">💳 Pay School Fees</button><button class="p-btn p-btn-gold" onclick="pShowSec('results');pLoadResults()">📋 Check My Results</button></div>
+      </div>
+      <!-- PAYMENTS -->
+      <div id="p-sec-payments" class="p-portal-section p-hidden">
+        <div class="p-section-header"><div><div class="p-section-title">School Fees &amp; Payments</div><div class="p-section-bar"></div><div class="p-section-sub">2024/2025 Academic Session</div></div></div>
+        <div class="p-fee-grid">
+          <div class="p-fee-card p-highlight"><div class="p-fee-label">Total School Fees</div><div class="p-fee-value" id="p-fee-total">₦—</div></div>
+          <div class="p-fee-card"><div class="p-fee-label">Amount Paid</div><div class="p-fee-value" id="p-fee-paid" style="color:#2d7a4f;">₦—</div></div>
+          <div class="p-fee-card"><div class="p-fee-label">Outstanding Balance</div><div class="p-fee-value" id="p-fee-balance" style="color:#8B0000;">₦—</div></div>
+          <div class="p-fee-card"><div class="p-fee-label">Payment Status</div><div style="margin-top:10px;"><span id="p-fee-status" class="p-badge">—</span></div></div>
+        </div>
+        <div class="p-pay-row"><button id="p-pay-btn" class="p-btn p-btn-primary">💳 Make Payment via Paystack</button><div><div style="font-size:12px;color:#6b5c40;">Amount Due:</div><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:#8B0000;" id="p-pay-display">—</div></div></div>
+        <div class="p-panel"><div class="p-panel-title">Payment History</div><div class="p-table-wrap"><table class="p-table"><thead><tr><th>Transaction Reference</th><th>Amount Paid</th><th>Date</th><th>Status</th></tr></thead><tbody id="p-pay-tbody"><tr><td colspan="4" class="p-empty">Loading...</td></tr></tbody></table></div></div>
+      </div>
+      <!-- RESULTS -->
+      <div id="p-sec-results" class="p-portal-section p-hidden">
+        <div class="p-section-header"><div><div class="p-section-title">Academic Results</div><div class="p-section-bar"></div><div class="p-section-sub">Semester examination results</div></div></div>
+        <div id="p-results-container"><div class="p-empty-state"><div style="font-size:32px;">⏳</div><p>Loading results...</p></div></div>
+      </div>
+    </div>
+    <div class="p-footer"><strong>OCROWN UNIVERSITY</strong> · OCROWN Estate, Alakia, Ibadan, Oyo State · 📞 +234 708 095 1392<br/>"Truth, Excellence &amp; Service to Humanity" · Est. 2010</div>
+  </div>
+</div>
+
+<!-- ══ ADMIN PORTAL ══ -->
+<div id="p-admin-portal" class="p-hidden" style="min-height:calc(100vh - 74px);">
+  <aside class="p-sidebar" id="p-admin-sidebar">
+    <div class="p-sidebar-header">
+      <div class="p-sidebar-logo"><div class="p-sidebar-crest">👑</div><div><div class="p-sidebar-uni-name">OCROWN UNIVERSITY</div><div class="p-sidebar-uni-sub">Admin Control Panel</div></div></div>
+      <div class="p-student-card" style="background:rgba(201,168,76,.12);border-color:rgba(201,168,76,.25);"><div style="font-size:11px;color:#e8c76a;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">🛡️ Administrator</div><div style="font-size:12px;color:rgba(255,255,255,.5);">Full System Access</div></div>
+    </div>
+    <nav class="p-sidebar-nav">
+      <div class="p-nav-label">Administration</div>
+      <div class="p-admin-nav-item p-nav-item p-active" data-padmin="p-admin-overview"><span class="p-nav-icon">📊</span> Overview</div>
+      <div class="p-admin-nav-item p-nav-item" data-padmin="p-admin-add-student"><span class="p-nav-icon">➕</span> Register Student</div>
+      <div class="p-admin-nav-item p-nav-item" data-padmin="p-admin-students"><span class="p-nav-icon">👥</span> All Students</div>
+      <div class="p-admin-nav-item p-nav-item" data-padmin="p-admin-payments"><span class="p-nav-icon">💰</span> All Payments</div>
+      <div class="p-admin-nav-item p-nav-item" data-padmin="p-admin-results"><span class="p-nav-icon">📤</span> Upload Results</div>
+    </nav>
+    <div class="p-sidebar-footer"><button class="p-btn p-btn-outline p-logout-btn" style="width:100%;justify-content:center;color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.2);font-size:13px;">⬅ Sign Out</button></div>
+  </aside>
+  <div class="p-main">
+    <div class="p-topbar"><div style="display:flex;align-items:center;"><div class="p-topbar-title">Admin Dashboard</div><div class="p-session-badge">OCROWN UNIVERSITY</div></div><button class="p-btn p-btn-outline p-logout-btn" style="padding:7px 14px;font-size:13px;">Sign Out</button></div>
+    <div class="p-content">
+      <!-- OVERVIEW -->
+      <div id="p-admin-overview" class="p-admin-section">
+        <div class="p-section-header"><div><div class="p-section-title">System Overview</div><div class="p-section-bar"></div><div class="p-section-sub">Real-time statistics</div></div></div>
+        <div class="p-admin-stat-grid">
+          <div class="p-admin-stat"><div class="p-admin-stat-icon">👥</div><div class="p-admin-stat-value" id="p-stat-students">—</div><div class="p-admin-stat-label">Registered Students</div></div>
+          <div class="p-admin-stat p-gold-top"><div class="p-admin-stat-icon">💰</div><div class="p-admin-stat-value" id="p-stat-revenue" style="font-size:18px;">—</div><div class="p-admin-stat-label">Total Revenue</div></div>
+          <div class="p-admin-stat p-green-top"><div class="p-admin-stat-icon">🧾</div><div class="p-admin-stat-value" id="p-stat-payments">—</div><div class="p-admin-stat-label">Transactions</div></div>
+          <div class="p-admin-stat"><div class="p-admin-stat-icon">📋</div><div class="p-admin-stat-value" id="p-stat-results">—</div><div class="p-admin-stat-label">Results Uploaded</div></div>
+        </div>
+        <div class="p-panel"><div class="p-panel-title">University Profile</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;font-size:13px;"><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;font-weight:700;margin-bottom:3px;">University</div>OCROWN UNIVERSITY</div><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;font-weight:700;margin-bottom:3px;">Location</div>OCROWN Estate, Alakia, Ibadan, Oyo State</div><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;font-weight:700;margin-bottom:3px;">Phone</div>+234 708 095 1392</div><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;font-weight:700;margin-bottom:3px;">Email</div>info@ocrownuniversity.edu.ng</div><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;font-weight:700;margin-bottom:3px;">Founded</div>2010</div><div><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#6b5c40;font-weight:700;margin-bottom:3px;">Motto</div>"Truth, Excellence &amp; Service to Humanity"</div></div></div>
+      </div>
+      <!-- REGISTER STUDENT -->
+      <div id="p-admin-add-student" class="p-admin-section p-hidden">
+        <div class="p-section-header"><div><div class="p-section-title">Register New Student</div><div class="p-section-bar"></div><div class="p-section-sub">Creates a student record and login account simultaneously</div></div></div>
+        <div class="p-panel" style="max-width:700px;">
+          <form id="p-add-student-form">
+            <div class="p-form-row"><div class="p-form-grp"><label>Full Name (Surname First)</label><input type="text" id="p-new-fullname" placeholder="e.g. ADEYEMI John Oluwaseun" required/></div><div class="p-form-grp"><label>Matric Number</label><input type="text" id="p-new-matric" placeholder="e.g. OCU/2024/001" required/></div></div>
+            <div class="p-form-row"><div class="p-form-grp"><label>Email Address</label><input type="email" id="p-new-email" placeholder="student@gmail.com" required/></div><div class="p-form-grp"><label>Login Password</label><input type="text" id="p-new-password" placeholder="Minimum 6 characters" required minlength="6"/></div></div>
+            <div class="p-form-grp"><label>Faculty</label><input type="text" id="p-new-faculty" placeholder="e.g. Faculty of Science" required/></div>
+            <div class="p-form-grp"><label>Department</label>
+              <select id="p-new-dept" required>
+                <option value="">— Select Department —</option>
+                <optgroup label="Faculty of Science"><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Biochemistry</option><option>Microbiology</option><option>Statistics</option><option>Industrial Chemistry</option><option>Geology</option></optgroup>
+                <optgroup label="Faculty of Engineering"><option>Electrical/Electronics Engineering</option><option>Civil Engineering</option><option>Mechanical Engineering</option><option>Chemical Engineering</option><option>Computer Engineering</option><option>Agricultural Engineering</option><option>Petroleum Engineering</option><option>Telecommunications Engineering</option><option>Biomedical Engineering</option><option>Environmental Engineering</option></optgroup>
+                <optgroup label="Faculty of Medicine"><option>Medicine &amp; Surgery (MBBS)</option><option>Pharmacy</option><option>Nursing Science</option><option>Medical Laboratory Science</option><option>Physiotherapy</option><option>Dentistry</option><option>Radiography</option><option>Public Health</option></optgroup>
+                <optgroup label="Faculty of Law"><option>Law (LL.B)</option><option>International Law &amp; Diplomacy</option></optgroup>
+                <optgroup label="Faculty of Arts"><option>English Language</option><option>Yoruba</option><option>Hausa</option><option>Igbo</option><option>History &amp; International Studies</option><option>Philosophy</option><option>Linguistics</option><option>Theatre Arts</option><option>Mass Communication</option><option>French</option></optgroup>
+                <optgroup label="Faculty of Social Sciences"><option>Economics</option><option>Political Science</option><option>Sociology</option><option>Psychology</option><option>Geography</option><option>Criminology &amp; Security Studies</option><option>Social Work</option><option>International Relations</option></optgroup>
+                <optgroup label="Faculty of Management Sciences"><option>Business Administration</option><option>Accounting</option><option>Banking &amp; Finance</option><option>Marketing</option><option>Human Resource Management</option><option>Public Administration</option><option>Entrepreneurship</option><option>Insurance</option><option>Actuarial Science</option></optgroup>
+                <optgroup label="Faculty of Education"><option>Education &amp; Biology</option><option>Education &amp; Chemistry</option><option>Education &amp; Physics</option><option>Education &amp; Mathematics</option><option>Education &amp; Computer Science</option><option>Education &amp; English</option><option>Educational Management</option><option>Guidance &amp; Counselling</option><option>Early Childhood Education</option><option>Library &amp; Information Science</option></optgroup>
+                <optgroup label="Faculty of Agriculture"><option>Agronomy</option><option>Animal Science</option><option>Agricultural Economics</option><option>Soil Science</option><option>Horticulture</option><option>Forestry &amp; Wildlife</option><option>Fisheries &amp; Aquaculture</option><option>Food Science &amp; Technology</option></optgroup>
+              </select>
+            </div>
+            <div class="p-form-row"><div class="p-form-grp"><label>Level</label><select id="p-new-level" required><option value="">Select Level</option><option value="100">100 Level</option><option value="200">200 Level</option><option value="300">300 Level</option><option value="400">400 Level</option><option value="500">500 Level</option><option value="600">600 Level</option></select></div><div class="p-form-grp"><label>Total School Fees (₦)</label><input type="number" id="p-new-fees" value="150000" required/></div></div>
+            <div style="background:#fdf5e0;border:1px solid #C9A84C;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#6b5c40;">💡 This will create a Firebase login account for the student automatically.</div>
+            <button type="submit" id="p-add-student-btn" class="p-btn p-btn-primary">➕ Register Student &amp; Create Login</button>
+          </form>
+        </div>
+      </div>
+      <!-- ALL STUDENTS -->
+      <div id="p-admin-students" class="p-admin-section p-hidden">
+        <div class="p-section-header"><div><div class="p-section-title">All Students</div><div class="p-section-bar"></div></div></div>
+        <div class="p-panel"><div class="p-table-wrap"><table class="p-table"><thead><tr><th>Full Name</th><th>Matric No.</th><th>Faculty</th><th>Department</th><th>Level</th><th>Email</th><th>Action</th></tr></thead><tbody id="p-students-tbody"><tr><td colspan="7" class="p-empty">Loading students...</td></tr></tbody></table></div></div>
+      </div>
+      <!-- ALL PAYMENTS -->
+      <div id="p-admin-payments" class="p-admin-section p-hidden">
+        <div class="p-section-header"><div><div class="p-section-title">All Payments</div><div class="p-section-bar"></div></div></div>
+        <div class="p-panel"><div class="p-table-wrap"><table class="p-table"><thead><tr><th>Matric Number</th><th>Amount Paid</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead><tbody id="p-payments-tbody"><tr><td colspan="5" class="p-empty">Loading payments...</td></tr></tbody></table></div></div>
+      </div>
+      <!-- UPLOAD RESULTS -->
+      <div id="p-admin-results" class="p-admin-section p-hidden">
+        <div class="p-section-header"><div><div class="p-section-title">Upload Results</div><div class="p-section-bar"></div><div class="p-section-sub">Add examination results for students</div></div></div>
+        <div class="p-panel" style="max-width:700px;">
+          <form id="p-upload-result-form">
+            <div class="p-form-grp"><label>Select Student</label><select id="p-result-student" required><option value="">— Select Student —</option></select></div>
+            <div class="p-form-row"><div class="p-form-grp"><label>Course Code</label><input type="text" id="p-result-code" placeholder="e.g. CSC 201" required/></div><div class="p-form-grp"><label>Credit Units</label><input type="number" id="p-result-unit" placeholder="3" min="1" max="6" required/></div></div>
+            <div class="p-form-grp"><label>Course Title</label><input type="text" id="p-result-title" placeholder="e.g. Data Structures and Algorithms" required/></div>
+            <div class="p-form-row"><div class="p-form-grp"><label>Score (%)</label><input type="number" id="p-result-score" placeholder="e.g. 75" min="0" max="100" required/></div><div class="p-form-grp"><label>Semester</label><select id="p-result-semester" required><option value="">Select</option><option>First</option><option>Second</option></select></div></div>
+            <div class="p-form-grp"><label>Academic Session</label><input type="text" id="p-result-session" placeholder="e.g. 2024/2025" required/></div>
+            <div style="background:#fdf5e0;border:1px solid #C9A84C;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#6b5c40;">📊 Grade: <strong style="color:#8B0000;">A</strong>(70–100) · <strong style="color:#8B0000;">B</strong>(60–69) · <strong style="color:#8B0000;">C</strong>(50–59) · <strong style="color:#8B0000;">D</strong>(45–49) · <strong style="color:#8B0000;">E</strong>(40–44) · <strong style="color:#8B0000;">F</strong>(0–39)</div>
+            <button type="submit" id="p-upload-result-btn" class="p-btn p-btn-primary">📤 Upload Result</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="p-footer"><strong>OCROWN UNIVERSITY</strong> Admin Portal · +234 708 095 1392 · info@ocrownuniversity.edu.ng</div>
+  </div>
+</div>
+
+<!-- EDIT STUDENT MODAL -->
+<div id="p-edit-modal" class="p-modal-bg p-hidden">
+  <div class="p-modal">
+    <h3>✎ Edit Student Record</h3>
+    <form id="p-edit-student-form">
+      <input type="hidden" id="p-edit-id"/>
+      <div class="p-form-grp"><label>Full Name</label><input type="text" id="p-edit-fullname" required/></div>
+      <div class="p-form-row"><div class="p-form-grp"><label>Matric Number</label><input type="text" id="p-edit-matric" required/></div><div class="p-form-grp"><label>Level</label><select id="p-edit-level" required><option value="100">100 Level</option><option value="200">200 Level</option><option value="300">300 Level</option><option value="400">400 Level</option><option value="500">500 Level</option><option value="600">600 Level</option></select></div></div>
+      <div class="p-form-grp"><label>Faculty</label><input type="text" id="p-edit-faculty" required/></div>
+      <div class="p-form-grp"><label>Department</label><input type="text" id="p-edit-dept" required/></div>
+      <div class="p-form-grp"><label>Email</label><input type="email" id="p-edit-email" required/></div>
+      <div class="p-form-grp"><label>Total School Fees (₦)</label><input type="number" id="p-edit-fees" required/></div>
+      <div class="p-modal-footer"><button type="button" id="p-close-edit" class="p-btn p-btn-outline">Cancel</button><button type="submit" id="p-edit-student-btn" class="p-btn p-btn-primary">Save Changes</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- PORTAL FIREBASE + PAYSTACK SCRIPTS -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, where, addDoc, updateDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYXG-6gFJ_QMZT__7A32Kogx4uVBMR1hc",
+  authDomain: "eduportal-dc55b.firebaseapp.com",
+  projectId: "eduportal-dc55b",
+  storageBucket: "eduportal-dc55b.firebasestorage.app",
+  messagingSenderId: "168703430994",
+  appId: "1:168703430994:web:bad5baccd088d6ea9faa8b"
+};
+
+const PAYSTACK_PUBLIC_KEY = "YOUR_PAYSTACK_PUBLIC_KEY"; // ← Replace with your actual key
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+await setPersistence(auth, browserLocalPersistence);
+
+let pCurrentUser = null, pStudentData = null, pIsAdmin = false;
+const pg = id => document.getElementById(id);
+const pShow = id => pg(id)?.classList.remove('p-hidden');
+const pHide = id => pg(id)?.classList.add('p-hidden');
+
+function pToast(msg, type='ok') {
+  const t = document.createElement('div');
+  t.className = `p-toast p-toast-${type}`;
+  t.innerHTML = `<span>${type==='ok'?'✓':type==='err'?'✕':'ℹ'}</span><span>${msg}</span>`;
+  pg('p-toasts').appendChild(t);
+  setTimeout(()=>t.classList.add('p-show'),10);
+  setTimeout(()=>{t.classList.remove('p-show');setTimeout(()=>t.remove(),400);},4000);
+}
+
+function pSetLoading(id, on) {
+  const b=pg(id); if(!b) return;
+  if(on){b.dataset.orig=b.innerHTML;b.innerHTML='<span class="p-spinner"></span> Please wait...';b.disabled=true;}
+  else{b.innerHTML=b.dataset.orig||b.innerHTML;b.disabled=false;}
+}
+
+function pFmt(n) { return new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(n); }
+function pGradePoint(g){return{A:5,B:4,C:3,D:2,E:1,F:0}[g]??0;}
+function pScoreToGrade(s){if(s>=70)return'A';if(s>=60)return'B';if(s>=50)return'C';if(s>=45)return'D';if(s>=40)return'E';return'F';}
+
+// ---- AUTH STATE ----
+onAuthStateChanged(auth, async user => {
+  if(user) {
+    pCurrentUser = user;
+    pHide('p-auth');
+    const adminDoc = await getDoc(doc(db,'admins',user.uid));
+    pIsAdmin = adminDoc.exists();
+    if(pIsAdmin){ pShow('p-admin-portal'); pHide('p-student-portal'); await pLoadAdminStats(); pAdminShowSec('p-admin-overview'); }
+    else { await pLoadStudentPortal(user.uid); pShow('p-student-portal'); pHide('p-admin-portal'); }
+  } else {
+    pCurrentUser=null; pStudentData=null; pIsAdmin=false;
+    pShow('p-auth'); pHide('p-student-portal'); pHide('p-admin-portal');
+  }
+});
+
+// Show portal when page-portal is activated
+window.pPortalInit = function() {
+  // triggered from showPage('portal')
+  if(!pCurrentUser) { pShow('p-auth'); } 
+};
+
+// ---- LOGIN ----
+pg('p-login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const raw = pg('p-identifier').value.trim();
+  const pass = pg('p-password').value;
+  pg('p-login-err').textContent = '';
+  pSetLoading('p-login-btn', true);
+  try {
+    let email = raw;
+    if(!raw.includes('@')) {
+      const q = query(collection(db,'students'),where('matricNumber','==',raw.toUpperCase()));
+      const snap = await getDocs(q);
+      if(snap.empty) throw new Error('not found');
+      email = snap.docs[0].data().email;
+    }
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch { pg('p-login-err').textContent = 'Invalid login details. Please try again.'; }
+  finally { pSetLoading('p-login-btn', false); }
+});
+
+pg('p-forgot-link').addEventListener('click', ()=>pShow('p-forgot-modal'));
+pg('p-close-forgot').addEventListener('click', ()=>pHide('p-forgot-modal'));
+pg('p-forgot-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { await sendPasswordResetEmail(auth, pg('p-forgot-email').value.trim()); pToast('Password reset email sent!'); pHide('p-forgot-modal'); }
+  catch { pToast('Could not send reset email.','err'); }
+});
+
+document.querySelectorAll('.p-logout-btn').forEach(b => b.addEventListener('click', async()=>await signOut(auth)));
+
+// ---- STUDENT PORTAL ----
+async function pLoadStudentPortal(uid) {
+  const snap = await getDoc(doc(db,'students',uid));
+  if(!snap.exists()){pToast('Student record not found.','err');return;}
+  pStudentData = {id:uid,...snap.data()};
+  const s = pStudentData;
+  const initials = (s.fullName||'S').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.querySelectorAll('.p-s-initials').forEach(el=>el.textContent=initials);
+  pg('p-sidebar-name').textContent = s.fullName||'Student';
+  pg('p-sidebar-matric').textContent = s.matricNumber||'';
+  pg('p-dash-name').textContent = s.fullName||'—';
+  pg('p-dash-matric').textContent = s.matricNumber||'—';
+  pg('p-dash-dept').textContent = s.department||'—';
+  pg('p-dash-level').textContent = (s.level||'—')+' Level';
+  pg('p-dash-email').textContent = s.email||'—';
+  pg('p-dash-faculty').textContent = s.faculty||'—';
+  pShowSec('dashboard');
+}
+
+window.pShowSec = function(name) {
+  document.querySelectorAll('.p-portal-section').forEach(s=>s.classList.add('p-hidden'));
+  pg('p-sec-'+name)?.classList.remove('p-hidden');
+  document.querySelectorAll('.p-nav-item[data-psec]').forEach(n=>n.classList.remove('p-active'));
+  document.querySelector(`.p-nav-item[data-psec="${name}"]`)?.classList.add('p-active');
+  const titles={dashboard:'Dashboard',payments:'Fees & Payments',results:'Academic Results'};
+  if(pg('p-topbar-title')) pg('p-topbar-title').textContent = titles[name]||'Portal';
+};
+
+document.querySelectorAll('.p-nav-item[data-psec]').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const s=item.dataset.psec; pShowSec(s);
+    if(s==='payments') pLoadPayments();
+    else if(s==='results') pLoadResults();
+  });
+});
+
+window.pLoadPayments = async function() {
+  const s=pStudentData; if(!s) return;
+  const snap=await getDocs(query(collection(db,'payments'),where('studentId','==',s.id)));
+  let paid=0; const rows=[];
+  snap.forEach(d=>{const p=d.data();paid+=p.amount||0;rows.push(p);});
+  const total=s.totalFees||150000, bal=total-paid, fullyPaid=bal<=0;
+  pg('p-fee-total').textContent=pFmt(total);
+  pg('p-fee-paid').textContent=pFmt(paid);
+  pg('p-fee-balance').textContent=pFmt(Math.max(0,bal));
+  pg('p-fee-status').textContent=fullyPaid?'FULLY PAID':'OUTSTANDING';
+  pg('p-fee-status').className='p-badge '+(fullyPaid?'p-paid':'p-unpaid');
+  pg('p-pay-btn').style.display=fullyPaid?'none':'inline-flex';
+  pg('p-pay-display').textContent=pFmt(Math.max(0,bal));
+  pg('p-pay-tbody').innerHTML=rows.length?rows.map(p=>`<tr><td class="p-mono">${p.reference||'—'}</td><td>${pFmt(p.amount)}</td><td>${p.date?new Date(p.date.seconds*1000).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—'}</td><td><span class="p-badge p-paid">Successful</span></td></tr>`).join(''):'<tr><td colspan="4" class="p-empty">No payment records yet</td></tr>';
+};
+
+pg('p-pay-btn')?.addEventListener('click',()=>{
+  const s=pStudentData; if(!s) return;
+  const total=s.totalFees||150000;
+  const handler=PaystackPop.setup({
+    key:PAYSTACK_PUBLIC_KEY, email:s.email, amount:total*100, currency:'NGN',
+    ref:'OCU-'+Date.now(), metadata:{studentId:s.id,matricNumber:s.matricNumber,name:s.fullName},
+    callback: async res=>{
+      await addDoc(collection(db,'payments'),{studentId:s.id,matricNumber:s.matricNumber,amount:total,reference:res.reference,date:serverTimestamp(),status:'success'});
+      pToast('Payment successful! ✓'); await pLoadPayments();
+    },
+    onClose:()=>pToast('Payment window closed.','info')
+  });
+  handler.openIframe();
+});
+
+window.pLoadResults = async function() {
+  const s=pStudentData; if(!s) return;
+  const snap=await getDocs(query(collection(db,'results'),where('studentId','==',s.id),orderBy('session','desc')));
+  const rows=[]; snap.forEach(d=>rows.push(d.data()));
+  const container=pg('p-results-container');
+  if(!rows.length){container.innerHTML='<div class="p-empty-state"><div style="font-size:48px;margin-bottom:12px;">📋</div><p>No results uploaded yet.</p><p style="font-size:13px;margin-top:6px;">Contact examinations office: +234 708 095 1392</p></div>';return;}
+  const sems={};
+  rows.forEach(r=>{const k=`${r.session} — ${r.semester} Semester`;if(!sems[k])sems[k]=[];sems[k].push(r);});
+  container.innerHTML=Object.entries(sems).map(([sem,courses])=>{
+    const tu=courses.reduce((a,c)=>a+(c.unit||0),0), tp=courses.reduce((a,c)=>a+(pGradePoint(c.grade)*(c.unit||0)),0);
+    const gpa=tu?(tp/tu).toFixed(2):'—';
+    const remark=gpa>=4.5?'First Class':gpa>=3.5?'Second Class Upper':gpa>=2.4?'Second Class Lower':gpa>=1.5?'Third Class':'Pass';
+    return `<div class="p-result-card"><div class="p-result-sem"><span>📅 ${sem}</span><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="p-gpa-badge">GPA: ${gpa}</span><span class="p-remark">${remark}</span></div></div><div class="p-table-wrap"><table class="p-table"><thead><tr><th>Course Code</th><th>Course Title</th><th>Units</th><th>Score</th><th>Grade</th></tr></thead><tbody>${courses.map(c=>`<tr><td class="p-mono">${c.courseCode||'—'}</td><td>${c.courseTitle||'—'}</td><td style="text-align:center">${c.unit||'—'}</td><td style="text-align:center">${c.score??'—'}</td><td style="text-align:center"><span class="p-grade p-g-${c.grade||'F'}">${c.grade||'—'}</span></td></tr>`).join('')}</tbody></table></div><div class="p-result-footer"><span>Total Units: <strong>${tu}</strong></span><span>Grade Points: <strong>${tp}</strong></span><span>GPA: <strong>${gpa}</strong></span></div></div>`;
+  }).join('');
+};
+
+// ---- ADMIN ----
+async function pLoadAdminStats(){
+  const [a,b,c]=await Promise.all([getDocs(collection(db,'students')),getDocs(collection(db,'payments')),getDocs(collection(db,'results'))]);
+  pg('p-stat-students').textContent=a.size;
+  let rev=0; b.forEach(d=>rev+=d.data().amount||0);
+  pg('p-stat-revenue').textContent=pFmt(rev);
+  pg('p-stat-payments').textContent=b.size;
+  pg('p-stat-results').textContent=c.size;
+}
+
+function pAdminShowSec(id){
+  document.querySelectorAll('.p-admin-section').forEach(s=>s.classList.add('p-hidden'));
+  pg(id)?.classList.remove('p-hidden');
+  document.querySelectorAll('.p-admin-nav-item').forEach(n=>n.classList.remove('p-active'));
+  document.querySelector(`.p-admin-nav-item[data-padmin="${id}"]`)?.classList.add('p-active');
+}
+
+document.querySelectorAll('.p-admin-nav-item[data-padmin]').forEach(item=>{
+  item.addEventListener('click', async()=>{
+    const sec=item.dataset.padmin; pAdminShowSec(sec);
+    if(sec==='p-admin-students') await pLoadAdminStudents();
+    if(sec==='p-admin-payments') await pLoadAdminPayments();
+    if(sec==='p-admin-results') await pLoadAdminResultsPanel();
+  });
+});
+
+pg('p-add-student-form').addEventListener('submit', async e=>{
+  e.preventDefault(); pSetLoading('p-add-student-btn',true);
+  const adminEmail=pCurrentUser.email;
+  const adminPassword=prompt('🔐 Enter YOUR admin password to stay logged in after creating student:');
+  if(!adminPassword){pSetLoading('p-add-student-btn',false);return;}
+  try {
+    const email=pg('p-new-email').value.trim(), password=pg('p-new-password').value.trim();
+    const cred=await createUserWithEmailAndPassword(auth,email,password);
+    await setDoc(doc(db,'students',cred.user.uid),{
+      fullName:pg('p-new-fullname').value.trim(), matricNumber:pg('p-new-matric').value.trim().toUpperCase(),
+      email, faculty:pg('p-new-faculty').value.trim(), department:pg('p-new-dept').value,
+      level:pg('p-new-level').value, totalFees:Number(pg('p-new-fees').value)||150000, createdAt:serverTimestamp()
+    });
+    await signInWithEmailAndPassword(auth,adminEmail,adminPassword);
+    pToast('✅ Student registered successfully!'); pg('p-add-student-form').reset(); await pLoadAdminStats();
+  } catch(err){
+    if(err.code==='auth/email-already-in-use') pToast('Email already has an account.','err');
+    else if(err.code==='auth/weak-password') pToast('Password must be at least 6 characters.','err');
+    else pToast('Error: '+err.message,'err');
+  } finally{pSetLoading('p-add-student-btn',false);}
+});
+
+async function pLoadAdminStudents(){
+  const snap=await getDocs(collection(db,'students')); const rows=[];
+  snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+  pg('p-students-tbody').innerHTML=rows.length?rows.map(s=>`<tr><td>${s.fullName||'—'}</td><td class="p-mono">${s.matricNumber||'—'}</td><td>${s.faculty||'—'}</td><td>${s.department||'—'}</td><td>${s.level||'—'}</td><td>${s.email||'—'}</td><td><button class="p-btn-icon" onclick="pOpenEdit('${s.id}','${(s.fullName||'').replace(/'/g,"\\'")}','${s.matricNumber||''}','${(s.faculty||'').replace(/'/g,"\\'")}','${(s.department||'').replace(/'/g,"\\'")}','${s.level||''}','${s.email||''}',${s.totalFees||150000})">✎ Edit</button></td></tr>`).join(''):'<tr><td colspan="7" class="p-empty">No students registered yet</td></tr>';
+}
+
+window.pOpenEdit=(id,name,matric,faculty,dept,level,email,fees)=>{
+  pg('p-edit-id').value=id; pg('p-edit-fullname').value=name; pg('p-edit-matric').value=matric;
+  pg('p-edit-faculty').value=faculty; pg('p-edit-dept').value=dept;
+  pg('p-edit-level').value=level; pg('p-edit-email').value=email; pg('p-edit-fees').value=fees;
+  pShow('p-edit-modal');
+};
+pg('p-close-edit').addEventListener('click',()=>pHide('p-edit-modal'));
+pg('p-edit-student-form').addEventListener('submit',async e=>{
+  e.preventDefault(); pSetLoading('p-edit-student-btn',true);
+  try {
+    await updateDoc(doc(db,'students',pg('p-edit-id').value),{
+      fullName:pg('p-edit-fullname').value.trim(), matricNumber:pg('p-edit-matric').value.trim().toUpperCase(),
+      faculty:pg('p-edit-faculty').value.trim(), department:pg('p-edit-dept').value.trim(),
+      level:pg('p-edit-level').value, email:pg('p-edit-email').value.trim(), totalFees:Number(pg('p-edit-fees').value)||150000
+    });
+    pToast('Student updated!'); pHide('p-edit-modal'); await pLoadAdminStudents();
+  } catch(err){pToast('Update failed: '+err.message,'err');}
+  finally{pSetLoading('p-edit-student-btn',false);}
+});
+
+async function pLoadAdminPayments(){
+  const snap=await getDocs(collection(db,'payments')); const rows=[];
+  snap.forEach(d=>rows.push(d.data()));
+  pg('p-payments-tbody').innerHTML=rows.length?rows.map(p=>`<tr><td class="p-mono">${p.matricNumber||'—'}</td><td>${pFmt(p.amount)}</td><td class="p-mono">${p.reference||'—'}</td><td>${p.date?new Date(p.date.seconds*1000).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—'}</td><td><span class="p-badge p-paid">Successful</span></td></tr>`).join(''):'<tr><td colspan="5" class="p-empty">No payments yet</td></tr>';
+}
+
+async function pLoadAdminResultsPanel(){
+  const snap=await getDocs(collection(db,'students'));
+  const sel=pg('p-result-student');
+  sel.innerHTML='<option value="">— Select Student —</option>';
+  snap.forEach(d=>{const s=d.data();const opt=document.createElement('option');opt.value=d.id;opt.textContent=`${s.fullName} (${s.matricNumber})`;sel.appendChild(opt);});
+}
+
+pg('p-upload-result-form').addEventListener('submit',async e=>{
+  e.preventDefault(); pSetLoading('p-upload-result-btn',true);
+  try {
+    const studentId=pg('p-result-student').value;
+    if(!studentId) throw new Error('Select a student');
+    const score=Number(pg('p-result-score').value);
+    await addDoc(collection(db,'results'),{
+      studentId, courseCode:pg('p-result-code').value.trim().toUpperCase(),
+      courseTitle:pg('p-result-title').value.trim(), unit:Number(pg('p-result-unit').value),
+      score, grade:pScoreToGrade(score), semester:pg('p-result-semester').value,
+      session:pg('p-result-session').value.trim(), uploadedAt:serverTimestamp()
+    });
+    pToast('Result uploaded successfully!'); pg('p-upload-result-form').reset(); await pLoadAdminStats();
+  } catch(err){pToast('Error: '+err.message,'err');}
+  finally{pSetLoading('p-upload-result-btn',false);}
+});
+
+// Show auth when this page is first visited
+if(!pCurrentUser) pShow('p-auth');
+</script>
+
 </div><!-- end page-portal -->
 
 <!-- ===================== FOOTER (shared) ===================== -->

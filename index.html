@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OCROWN UNIVERSITY — Student Information Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+  signOut, onAuthStateChanged, sendPasswordResetEmail,
+  setPersistence, browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, collection,
+  getDocs, query, where, addDoc, updateDoc, serverTimestamp, orderBy
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYXG-6gFJ_QMZT__7A32Kogx4uVBMR1hc",
+  authDomain: "eduportal-dc55b.firebaseapp.com",
+  projectId: "eduportal-dc55b",
+  storageBucket: "eduportal-dc55b.firebasestorage.app",
+  messagingSenderId: "168703430994",
+  appId: "1:168703430994:web:bad5baccd088d6ea9faa8b"
+};
+
+const PAYSTACK_PUBLIC_KEY = "YOUR_PAYSTACK_PUBLIC_KEY";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+await setPersistence(auth, browserLocalPersistence);
+
+let currentUser = null, currentStudentData = null, isAdmin = false;
+const $ = id => document.getElementById(id);
+const show = id => $(id)?.classList.remove('hidden');
+const hide = id => $(id)?.classList.add('hidden');
+
+function showSection(name) {
+  document.querySelectorAll('.portal-section').forEach(s => s.classList.add('hidden'));
+  $('section-' + name)?.classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector(`.nav-item[data-section="${name}"]`)?.classList.add('active');
+  $('mobile-menu')?.classList.add('hidden');
+  const titles = { dashboard:'Dashboard', payments:'Fees & Payments', results:'Academic Results' };
+  if($('topbar-title')) $('topbar-title').textContent = titles[name] || 'Portal';
+}
+
+function toast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = `toast toast-${type}`;
+  t.innerHTML = `<span class="toast-icon">${type==='success'?'✓':type==='error'?'✕':'ℹ'}</span><span>${msg}</span>`;
+  $('toast-container').appendChild(t);
+  setTimeout(()=>t.classList.add('show'),10);
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},4000);
+}
+
+function setLoading(btnId, loading) {
+  const btn = $(btnId); if(!btn) return;
+  if(loading){btn.dataset.orig=btn.innerHTML;btn.innerHTML='<span class="spinner"></span> Please wait...';btn.disabled=true;}
+  else{btn.innerHTML=btn.dataset.orig||btn.innerHTML;btn.disabled=false;}
+}
+
+function formatCurrency(amt) {
+  return new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN'}).format(amt);
+}
+
+onAuthStateChanged(auth, async user => {
+  hide('loading-screen');
+  if(user) {
+    currentUser = user;
+    hide('auth-screen');
+    const adminDoc = await getDoc(doc(db,'admins',user.uid));
+    isAdmin = adminDoc.exists();
+    if(isAdmin){ show('admin-portal'); hide('student-portal'); await loadAdminDashboard(); }
+    else { await loadStudentPortal(user.uid); show('student-portal'); hide('admin-portal'); }
+  } else {
+    currentUser=null; currentStudentData=null; isAdmin=false;
+    show('auth-screen'); hide('student-portal'); hide('admin-portal');
+  }
+});
+
+$('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const raw = $('login-identifier').value.trim();
+  const pass = $('login-password').value;
+  $('login-error').textContent='';
+  setLoading('login-btn',true);
+  try {
+    let email = raw;
+    if(!raw.includes('@')) {
+      const q = query(collection(db,'students'),where('matricNumber','==',raw.toUpperCase()));
+      const snap = await getDocs(q);
+      if(snap.empty) throw new Error('not found');
+      email = snap.docs[0].data().email;
+    }
+    await signInWithEmailAndPassword(auth,email,pass);
+  } catch { $('login-error').textContent='Invalid login details. Please try again.'; }
+  finally { setLoading('login-btn',false); }
+});
+
+$('forgot-link').addEventListener('click',()=>show('forgot-modal'));
+$('close-forgot').addEventListener('click',()=>hide('forgot-modal'));
+$('forgot-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { await sendPasswordResetEmail(auth,$('forgot-email').value.trim()); toast('Password reset email sent!'); hide('forgot-modal'); }
+  catch { toast('Could not send reset email.','error'); }
+});
+
+document.querySelectorAll('.logout-btn').forEach(btn => btn.addEventListener('click', async()=>await signOut(auth)));
+
+async function loadStudentPortal(uid) {
+  try {
+    const snap = await getDoc(doc(db,'students',uid));
+    if(!snap.exists()){toast('Student record not found.','error');return;}
+    currentStudentData = {id:uid,...snap.data()};
+    renderStudentDashboard(); showSection('dashboard');
+  } catch { toast('Failed to load profile.','error'); }
+}
+
+function renderStudentDashboard() {
+  const s = currentStudentData;
+  $('dash-name').textContent = s.fullName||'—';
+  $('dash-matric').textContent = s.matricNumber||'—';
+  $('dash-dept').textContent = s.department||'—';
+  $('dash-level').textContent = (s.level||'—') + ' Level';
+  $('dash-email').textContent = s.email||'—';
+  $('dash-faculty').textContent = s.faculty||'—';
+  const initials = (s.fullName||'S').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.querySelectorAll('.student-initials').forEach(el=>el.textContent=initials);
+  $('sidebar-name').textContent = s.fullName||'Student';
+  $('sidebar-matric').textContent = s.matricNumber||'';
+}
+
+document.querySelectorAll('.nav-item[data-section]').forEach(item => {
+  item.addEventListener('click',()=>{
+    const sec = item.dataset.section;
+    if(sec==='payments') loadPayments();
+    else if(sec==='results') loadResults();
+    else showSection(sec);
+  });
+});
+
+$('hamburger')?.addEventListener('click',()=>$('mobile-menu').classList.toggle('hidden'));
+
+async function loadPayments() {
+  showSection('payments');
+  const s=currentStudentData; if(!s) return;
+  const paySnap = await getDocs(query(collection(db,'payments'),where('studentId','==',s.id)));
+  let totalPaid=0; const rows=[];
+  paySnap.forEach(d=>{const p=d.data();totalPaid+=p.amount||0;rows.push(p);});
+  const totalFees=s.totalFees||150000, balance=totalFees-totalPaid, paid=balance<=0;
+  $('fee-total').textContent=formatCurrency(totalFees);
+  $('fee-paid').textContent=formatCurrency(totalPaid);
+  $('fee-balance').textContent=formatCurrency(Math.max(0,balance));
+  $('fee-status').textContent=paid?'FULLY PAID':'OUTSTANDING';
+  $('fee-status').className='status-badge '+(paid?'status-paid':'status-unpaid');
+  $('pay-btn').style.display=paid?'none':'inline-flex';
+  $('pay-amount-display').textContent=formatCurrency(Math.max(0,balance));
+  $('payment-history-body').innerHTML=rows.length?rows.map(p=>`<tr>
+    <td class="mono">${p.reference||'—'}</td>
+    <td>${formatCurrency(p.amount)}</td>
+    <td>${p.date?new Date(p.date.seconds*1000).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—'}</td>
+    <td><span class="status-badge status-paid">Successful</span></td>
+  </tr>`).join(''):'<tr><td colspan="4" class="empty-row">No payment records yet</td></tr>';
+}
+
+$('pay-btn')?.addEventListener('click',()=>{
+  const s=currentStudentData; if(!s) return;
+  const totalFees=s.totalFees||150000;
+  const handler=PaystackPop.setup({
+    key:PAYSTACK_PUBLIC_KEY, email:s.email, amount:totalFees*100, currency:'NGN',
+    ref:'OCU-'+Date.now(),
+    metadata:{studentId:s.id,matricNumber:s.matricNumber,name:s.fullName},
+    callback: async res=>{
+      try {
+        await addDoc(collection(db,'payments'),{studentId:s.id,matricNumber:s.matricNumber,amount:totalFees,reference:res.reference,date:serverTimestamp(),status:'success'});
+        toast('Payment successful! Your fees have been recorded. ✓'); await loadPayments();
+      } catch { toast('Payment recorded but sync failed.','error'); }
+    },
+    onClose:()=>toast('Payment window closed.','info')
+  });
+  handler.openIframe();
+});
+
+async function loadResults() {
+  showSection('results');
+  const s=currentStudentData; if(!s) return;
+  try {
+    const snap=await getDocs(query(collection(db,'results'),where('studentId','==',s.id),orderBy('session','desc')));
+    const rows=[]; snap.forEach(d=>rows.push(d.data()));
+    const sems={};
+    rows.forEach(r=>{ const k=`${r.session} — ${r.semester} Semester`; if(!sems[k]) sems[k]=[]; sems[k].push(r); });
+    const container=$('results-container');
+    if(!rows.length){ container.innerHTML=`<div class="empty-state"><div class="empty-icon">📋</div><p>No results uploaded yet.</p><p style="font-size:13px;margin-top:6px;">Contact the examinations office: +234 708 095 1392</p></div>`; return; }
+    container.innerHTML=Object.entries(sems).map(([sem,courses])=>{
+      const tu=courses.reduce((a,c)=>a+(c.unit||0),0);
+      const tp=courses.reduce((a,c)=>a+(gradePoint(c.grade)*(c.unit||0)),0);
+      const gpa=tu?(tp/tu).toFixed(2):'—';
+      const remark=gpa>=4.5?'First Class':gpa>=3.5?'Second Class Upper':gpa>=2.4?'Second Class Lower':gpa>=1.5?'Third Class':'Pass';
+      return `<div class="result-card">
+        <div class="result-sem-header"><span>📅 ${sem}</span><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="gpa-badge">GPA: ${gpa}</span><span class="remark-badge">${remark}</span></div></div>
+        <div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Course Code</th><th>Course Title</th><th>Units</th><th>Score</th><th>Grade</th></tr></thead>
+          <tbody>${courses.map(c=>`<tr><td class="mono">${c.courseCode||'—'}</td><td>${c.courseTitle||'—'}</td><td style="text-align:center">${c.unit||'—'}</td><td style="text-align:center">${c.score??'—'}</td><td style="text-align:center"><span class="grade-badge grade-${c.grade||'F'}">${c.grade||'—'}</span></td></tr>`).join('')}</tbody>
+        </table></div>
+        <div class="result-footer"><span>Total Units: <strong>${tu}</strong></span><span>Grade Points: <strong>${tp}</strong></span><span>GPA: <strong>${gpa}</strong></span></div>
+      </div>`;
+    }).join('');
+  } catch { $('results-container').innerHTML='<div class="empty-state"><p>Failed to load results.</p></div>'; }
+}
+
+function gradePoint(g){return{A:5,B:4,C:3,D:2,E:1,F:0}[g]??0;}
+
+async function loadAdminDashboard(){ showAdminSection('admin-overview'); await refreshAdminStats(); }
+
+function showAdminSection(id){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.add('hidden'));
+  $(id)?.classList.remove('hidden');
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelector(`.admin-nav-item[data-admin="${id}"]`)?.classList.add('active');
+}
+
+document.querySelectorAll('.admin-nav-item[data-admin]').forEach(item=>{
+  item.addEventListener('click',async()=>{
+    const sec=item.dataset.admin; showAdminSection(sec);
+    if(sec==='admin-students') await loadAdminStudents();
+    if(sec==='admin-payments') await loadAdminPayments();
+    if(sec==='admin-results') await loadAdminResultsPanel();
+  });
+});
+
+async function refreshAdminStats(){
+  const [a,b,c]=await Promise.all([getDocs(collection(db,'students')),getDocs(collection(db,'payments')),getDocs(collection(db,'results'))]);
+  $('stat-students').textContent=a.size;
+  let rev=0; b.forEach(d=>rev+=d.data().amount||0);
+  $('stat-revenue').textContent=formatCurrency(rev);
+  $('stat-payments').textContent=b.size;
+  $('stat-results').textContent=c.size;
+}
+
+$('add-student-form').addEventListener('submit', async e=>{
+  e.preventDefault(); setLoading('add-student-btn',true);
+  const adminEmail=currentUser.email;
+  const adminPassword=prompt('🔐 Enter YOUR admin password to stay logged in after creating student:');
+  if(!adminPassword){setLoading('add-student-btn',false);return;}
+  try {
+    const email=$('new-email').value.trim(), password=$('new-password').value.trim();
+    const userCred=await createUserWithEmailAndPassword(auth,email,password);
+    await setDoc(doc(db,'students',userCred.user.uid),{
+      fullName:$('new-fullname').value.trim(),
+      matricNumber:$('new-matric').value.trim().toUpperCase(),
+      email, faculty:$('new-faculty').value.trim(),
+      department:$('new-dept').value,
+      level:$('new-level').value,
+      totalFees:Number($('new-fees').value)||150000,
+      createdAt:serverTimestamp()
+    });
+    await signInWithEmailAndPassword(auth,adminEmail,adminPassword);
+    toast('✅ Student registered & login created successfully!');
+    $('add-student-form').reset(); await refreshAdminStats();
+  } catch(err){
+    if(err.code==='auth/email-already-in-use') toast('Email already has an account.','error');
+    else if(err.code==='auth/weak-password') toast('Password must be at least 6 characters.','error');
+    else toast('Error: '+err.message,'error');
+  } finally{setLoading('add-student-btn',false);}
+});
+
+async function loadAdminStudents(){
+  const snap=await getDocs(collection(db,'students'));
+  const rows=[]; snap.forEach(d=>rows.push({id:d.id,...d.data()}));
+  $('admin-students-body').innerHTML=rows.length?rows.map(s=>`<tr>
+    <td>${s.fullName||'—'}</td><td class="mono">${s.matricNumber||'—'}</td>
+    <td>${s.faculty||'—'}</td><td>${s.department||'—'}</td>
+    <td>${s.level||'—'}</td><td>${s.email||'—'}</td>
+    <td><button class="btn-icon" onclick="openEditModal('${s.id}','${(s.fullName||'').replace(/'/g,"\\'")}','${s.matricNumber||''}','${(s.faculty||'').replace(/'/g,"\\'")}','${(s.department||'').replace(/'/g,"\\'")}','${s.level||''}','${s.email||''}',${s.totalFees||150000})">✎ Edit</button></td>
+  </tr>`).join(''):'<tr><td colspan="7" class="empty-row">No students registered yet</td></tr>';
+}
+
+window.openEditModal=(id,name,matric,faculty,dept,level,email,fees)=>{
+  $('edit-id').value=id; $('edit-fullname').value=name; $('edit-matric').value=matric;
+  $('edit-faculty').value=faculty; $('edit-dept').value=dept;
+  $('edit-level').value=level; $('edit-email').value=email; $('edit-fees').value=fees;
+  show('edit-modal');
+};
+$('close-edit-modal').addEventListener('click',()=>hide('edit-modal'));
+$('edit-student-form').addEventListener('submit',async e=>{
+  e.preventDefault(); setLoading('edit-student-btn',true);
+  try {
+    await updateDoc(doc(db,'students',$('edit-id').value),{
+      fullName:$('edit-fullname').value.trim(), matricNumber:$('edit-matric').value.trim().toUpperCase(),
+      faculty:$('edit-faculty').value.trim(), department:$('edit-dept').value.trim(),
+      level:$('edit-level').value, email:$('edit-email').value.trim(), totalFees:Number($('edit-fees').value)||150000
+    });
+    toast('Student updated!'); hide('edit-modal'); await loadAdminStudents();
+  } catch(err){toast('Update failed: '+err.message,'error');}
+  finally{setLoading('edit-student-btn',false);}
+});
+
+async function loadAdminPayments(){
+  const snap=await getDocs(collection(db,'payments')); const rows=[];
+  snap.forEach(d=>rows.push(d.data()));
+  $('admin-payments-body').innerHTML=rows.length?rows.map(p=>`<tr>
+    <td class="mono">${p.matricNumber||'—'}</td><td>${formatCurrency(p.amount)}</td>
+    <td class="mono">${p.reference||'—'}</td>
+    <td>${p.date?new Date(p.date.seconds*1000).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—'}</td>
+    <td><span class="status-badge status-paid">Successful</span></td>
+  </tr>`).join(''):'<tr><td colspan="5" class="empty-row">No payments yet</td></tr>';
+}
+
+async function loadAdminResultsPanel(){
+  const snap=await getDocs(collection(db,'students'));
+  const sel=$('result-student-select');
+  sel.innerHTML='<option value="">— Select Student —</option>';
+  snap.forEach(d=>{ const s=d.data(); const opt=document.createElement('option'); opt.value=d.id; opt.textContent=`${s.fullName} (${s.matricNumber})`; sel.appendChild(opt); });
+}
+
+$('upload-result-form').addEventListener('submit',async e=>{
+  e.preventDefault(); setLoading('upload-result-btn',true);
+  try {
+    const studentId=$('result-student-select').value;
+    if(!studentId) throw new Error('Select a student');
+    const score=Number($('result-score').value);
+    await addDoc(collection(db,'results'),{
+      studentId, courseCode:$('result-code').value.trim().toUpperCase(),
+      courseTitle:$('result-title').value.trim(), unit:Number($('result-unit').value),
+      score, grade:scoreToGrade(score), semester:$('result-semester').value,
+      session:$('result-session').value.trim(), uploadedAt:serverTimestamp()
+    });
+    toast('Result uploaded successfully!'); $('upload-result-form').reset(); await refreshAdminStats();
+  } catch(err){toast('Error: '+err.message,'error');}
+  finally{setLoading('upload-result-btn',false);}
+});
+
+function scoreToGrade(s){if(s>=70)return'A';if(s>=60)return'B';if(s>=50)return'C';if(s>=45)return'D';if(s>=40)return'E';return'F';}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --maroon:#8B0000;--maroon-dark:#6B0000;--maroon-light:#a50000;
+  --gold:#C9A84C;--gold-light:#e8c76a;--gold-pale:#fdf5e0;
+  --bg:#f8f5f0;--surface:#ffffff;--surface2:#fdf9f3;--surface3:#f0ebe0;
+  --border:#e0d5c5;--text:#1a1208;--text-muted:#6b5c40;--text-dim:#b0a080;
+  --sidebar-w:270px;--radius:10px;--radius-sm:6px;
+  --shadow:0 2px 16px rgba(139,0,0,0.08);--shadow-lg:0 8px 40px rgba(139,0,0,0.15);
+  --font-head:'Playfair Display',serif;--font-body:'Inter',sans-serif;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.6;overflow-x:hidden;}
+.hidden{display:none!important;}
+input,select,textarea{background:var(--surface);border:1.5px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:10px 14px;font-family:var(--font-body);font-size:14px;width:100%;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+input:focus,select:focus{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(139,0,0,0.08);}
+select option{background:var(--surface);}
+label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;display:block;margin-bottom:5px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:var(--font-body);font-weight:600;font-size:14px;transition:all 0.2s;}
+.btn-primary{background:linear-gradient(135deg,var(--maroon),var(--maroon-light));color:#fff;box-shadow:0 2px 8px rgba(139,0,0,0.3);}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(139,0,0,0.35);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#3a2a00;}
+.btn-gold:hover{transform:translateY(-1px);}
+.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--text-muted);}
+.btn-outline:hover{border-color:var(--maroon);color:var(--maroon);}
+.btn-icon{background:var(--surface2);border:1.5px solid var(--border);color:var(--text-muted);border-radius:var(--radius-sm);padding:6px 12px;cursor:pointer;font-size:13px;font-weight:500;transition:all 0.2s;}
+.btn-icon:hover{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+.btn:disabled{opacity:0.6;cursor:not-allowed;transform:none!important;}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.6s linear infinite;display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:var(--radius-sm);color:#fff;font-size:14px;font-weight:500;min-width:260px;transform:translateX(120%);opacity:0;transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);box-shadow:var(--shadow-lg);}
+.toast.show{transform:translateX(0);opacity:1;}
+.toast-success{background:linear-gradient(135deg,#2d7a4f,#3a9e67);}
+.toast-error{background:linear-gradient(135deg,var(--maroon),var(--maroon-light));}
+.toast-info{background:linear-gradient(135deg,#1a5f7a,#2980b9);}
+.modal-backdrop{position:fixed;inset:0;background:rgba(26,18,8,0.65);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;width:100%;max-width:500px;box-shadow:var(--shadow-lg);}
+.modal h3{font-family:var(--font-head);font-size:20px;color:var(--maroon);margin-bottom:20px;}
+.modal-footer{display:flex;gap:12px;justify-content:flex-end;margin-top:20px;}
+.status-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
+.status-paid{background:rgba(45,122,79,0.12);color:#2d7a4f;border:1px solid rgba(45,122,79,0.25);}
+.status-unpaid{background:rgba(139,0,0,0.1);color:var(--maroon);border:1px solid rgba(139,0,0,0.2);}
+.grade-badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:800;}
+.grade-A{background:rgba(45,122,79,0.15);color:#2d7a4f;}.grade-B{background:rgba(26,95,122,0.15);color:#1a5f7a;}
+.grade-C{background:rgba(201,168,76,0.2);color:#7a5c00;}.grade-D{background:rgba(200,100,0,0.15);color:#c86400;}
+.grade-E{background:rgba(139,0,0,0.1);color:var(--maroon);}.grade-F{background:rgba(139,0,0,0.2);color:var(--maroon-dark);}
+.table-wrap{overflow-x:auto;}
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);border-bottom:2px solid var(--border);background:var(--surface2);white-space:nowrap;}
+.data-table td{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,0.05);font-size:13px;vertical-align:middle;}
+.data-table tbody tr:hover td{background:rgba(139,0,0,0.02);}
+.data-table .empty-row{text-align:center;color:var(--text-muted);padding:32px;}
+.mono{font-family:'Courier New',monospace;font-size:13px;}
+
+/* LOADING */
+#loading-screen{position:fixed;inset:0;background:var(--maroon);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;}
+.loading-crest{font-size:64px;margin-bottom:16px;animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.loading-text{color:var(--gold);font-family:var(--font-head);font-size:24px;font-weight:800;letter-spacing:0.05em;}
+.loading-sub{color:rgba(255,255,255,0.5);font-size:13px;margin-top:6px;}
+
+/* AUTH */
+#auth-screen{min-height:100vh;display:flex;align-items:stretch;}
+.auth-left{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;background:linear-gradient(160deg,var(--maroon-dark),var(--maroon),#a50000);position:relative;overflow:hidden;}
+.auth-left::before{content:'';position:absolute;inset:0;opacity:0.05;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.auth-left-content{position:relative;z-index:1;text-align:center;color:#fff;max-width:360px;}
+.uni-crest{width:100px;height:100px;margin:0 auto 24px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 8px 32px rgba(0,0,0,0.35);border:4px solid rgba(255,255,255,0.2);}
+.auth-uni-name{font-family:var(--font-head);font-size:32px;font-weight:900;line-height:1.2;margin-bottom:6px;}
+.auth-uni-sub{font-size:13px;color:rgba(255,255,255,0.65);}
+.auth-motto{font-family:var(--font-head);font-style:italic;color:var(--gold-light);font-size:15px;margin-top:20px;padding:12px 20px;border:1px solid rgba(201,168,76,0.4);border-radius:var(--radius-sm);}
+.auth-contact{margin-top:28px;font-size:12px;color:rgba(255,255,255,0.5);line-height:2.2;}
+.auth-right{width:460px;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:48px 40px;}
+.auth-card{width:100%;}
+.auth-card h2{font-family:var(--font-head);font-size:26px;color:var(--maroon);font-weight:800;margin-bottom:4px;}
+.auth-card .auth-label{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);font-weight:700;margin-bottom:20px;display:block;}
+.auth-card p{color:var(--text-muted);font-size:13px;margin-bottom:28px;}
+.form-group{margin-bottom:16px;}
+.input-wrap{position:relative;}
+.input-wrap input{padding-left:42px;}
+.input-wrap .input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:15px;pointer-events:none;}
+.auth-error{color:var(--maroon);font-size:13px;margin-top:6px;min-height:18px;font-weight:500;}
+.auth-footer{margin-top:16px;text-align:center;font-size:13px;color:var(--text-muted);}
+.auth-footer a{color:var(--maroon);cursor:pointer;font-weight:600;}
+hr.divider{border:none;border-top:1px solid var(--border);margin:20px 0;}
+
+/* LAYOUT */
+#student-portal,#admin-portal{display:flex;min-height:100vh;}
+.sidebar{width:var(--sidebar-w);background:var(--maroon);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;}
+.sidebar-header{padding:20px 16px;border-bottom:1px solid rgba(255,255,255,0.1);}
+.sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.sidebar-crest{width:38px;height:38px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.sidebar-uni-name{font-family:var(--font-head);font-size:13px;font-weight:800;color:#fff;line-height:1.3;}
+.sidebar-uni-sub{font-size:10px;color:rgba(255,255,255,0.45);}
+.sidebar-student-card{background:rgba(255,255,255,0.08);border-radius:var(--radius-sm);padding:14px;border:1px solid rgba(255,255,255,0.1);}
+.student-avatar-circle{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:16px;color:var(--maroon);margin-bottom:8px;}
+.sidebar-student-name{font-weight:600;font-size:14px;color:#fff;}
+.sidebar-student-matric{font-size:11px;color:rgba(255,255,255,0.45);margin-top:2px;}
+.sidebar-nav{flex:1;padding:14px 10px;display:flex;flex-direction:column;gap:2px;}
+.nav-section-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.3);padding:10px 8px 5px;font-weight:700;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:var(--radius-sm);cursor:pointer;color:rgba(255,255,255,0.65);font-weight:500;font-size:13px;transition:all 0.18s;border:1px solid transparent;user-select:none;}
+.nav-item:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.nav-item.active{background:var(--gold);color:var(--maroon);font-weight:700;}
+.nav-item .nav-icon{font-size:16px;width:20px;text-align:center;}
+.sidebar-footer{padding:14px 10px;border-top:1px solid rgba(255,255,255,0.1);}
+.main-content{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;background:var(--bg);}
+.topbar{height:60px;background:var(--surface);border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.topbar-title{font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--maroon);}
+.topbar-session{font-size:12px;color:var(--text-muted);background:var(--surface2);padding:4px 10px;border-radius:20px;border:1px solid var(--border);margin-left:12px;}
+.mobile-topbar{display:none;height:56px;background:var(--maroon);border-bottom:3px solid var(--gold);align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:100;}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+#mobile-menu{position:fixed;top:59px;left:0;right:0;bottom:0;background:var(--maroon);z-index:99;padding:16px;overflow-y:auto;}
+.page-content{padding:28px 24px;flex:1;}
+.section-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.section-title{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--maroon);}
+.section-sub{color:var(--text-muted);font-size:13px;margin-top:3px;}
+.section-bar{width:40px;height:3px;background:var(--gold);border-radius:2px;margin-top:6px;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);}
+.panel-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--maroon);margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.panel-title::before{content:'';display:block;width:4px;height:18px;background:var(--gold);border-radius:2px;flex-shrink:0;}
+
+/* DASHBOARD */
+.welcome-banner{background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--maroon) 100%);border-radius:var(--radius);padding:28px 32px;margin-bottom:22px;display:flex;align-items:center;gap:20px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+.welcome-banner::after{content:'👑';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:90px;opacity:0.08;}
+.welcome-avatar-lg{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:800;font-size:24px;color:var(--maroon);flex-shrink:0;border:3px solid rgba(255,255,255,0.25);}
+.welcome-text h2{font-family:var(--font-head);font-size:22px;color:#fff;font-weight:800;}
+.welcome-text p{color:rgba(255,255,255,0.65);font-size:13px;margin-top:3px;}
+.welcome-session{background:rgba(201,168,76,0.2);color:var(--gold-light);padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-top:8px;display:inline-block;border:1px solid rgba(201,168,76,0.3);}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:14px;margin-bottom:22px;}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border-left:4px solid var(--gold);transition:transform 0.2s,box-shadow 0.2s;}
+.info-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.info-card-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:6px;font-weight:700;}
+.info-card-value{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--maroon);}
+.info-card-icon{font-size:20px;margin-bottom:8px;}
+.announcement{background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--radius);padding:14px 18px;margin-bottom:20px;display:flex;gap:12px;}
+.quick-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+/* PAYMENTS */
+.fee-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;margin-bottom:22px;}
+.fee-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+.fee-card.highlight{border-top:4px solid var(--maroon);}
+.fee-card-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;font-weight:700;}
+.fee-card-value{font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--maroon);}
+.pay-action-row{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding:16px 20px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);flex-wrap:wrap;box-shadow:var(--shadow);}
+
+/* RESULTS */
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:18px;overflow:hidden;box-shadow:var(--shadow);}
+.result-sem-header{background:var(--maroon);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-head);font-weight:700;font-size:14px;color:#fff;flex-wrap:wrap;gap:8px;}
+.gpa-badge{background:var(--gold);color:var(--maroon);padding:3px 12px;border-radius:20px;font-size:13px;font-weight:800;}
+.remark-badge{background:rgba(255,255,255,0.15);color:#fff;padding:3px 10px;border-radius:20px;font-size:12px;border:1px solid rgba(255,255,255,0.2);}
+.result-footer{padding:12px 20px;background:var(--surface2);border-top:1px solid var(--border);display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--text-muted);}
+.result-footer strong{color:var(--maroon);}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-muted);}
+.empty-icon{font-size:48px;margin-bottom:12px;}
+
+/* ADMIN */
+.admin-stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:16px;margin-bottom:28px;}
+.admin-stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-top:4px solid var(--maroon);}
+.admin-stat.gold-top{border-top-color:var(--gold);}
+.admin-stat.green-top{border-top-color:#2d7a4f;}
+.admin-stat-icon{font-size:28px;margin-bottom:10px;}
+.admin-stat-value{font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--maroon);}
+.admin-stat-label{color:var(--text-muted);font-size:13px;margin-top:3px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-group{margin-bottom:14px;}
+.portal-footer{background:var(--maroon);color:rgba(255,255,255,0.55);text-align:center;padding:16px;font-size:12px;line-height:1.8;}
+.portal-footer strong{color:var(--gold);}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .main-content{margin-left:0;}
+  .topbar{display:none;}
+  .mobile-topbar{display:flex;}
+  .hamburger{display:block;}
+  .page-content{padding:16px 14px;}
+  .form-row{grid-template-columns:1fr;}
+  .info-grid,.fee-grid,.admin-stat-grid{grid-template-columns:1fr 1fr;}
+  .welcome-banner{flex-direction:column;text-align:center;padding:20px;}
+  .auth-left{display:none;}
+  .auth-right{width:100%;padding:32px 24px;}
+}
+@media(max-width:480px){.info-grid,.fee-grid,.admin-stat-grid{grid-template-columns:1fr;}}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+<div id="toast-container"></div>
+
+<!-- LOADING -->
+<div id="loading-screen">
+  <div class="loading-crest">👑</div>
+  <div class="loading-text">OCROWN UNIVERSITY</div>
+  <div class="loading-sub">Loading Student Portal...</div>
+</div>
+
+<!-- ═══ AUTH ═══ -->
+<div id="auth-screen" class="hidden">
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <div class="uni-crest">👑</div>
+      <div class="auth-uni-name">OCROWN<br/>UNIVERSITY</div>
+      <div class="auth-uni-sub">Alakia, Ibadan, Oyo State, Nigeria · Est. 2000</div>
+      <div class="auth-motto">"Truth, Excellence & Service to Humanity"</div>
+      <div class="auth-contact">
+        📞 +234 708 095 1392<br/>
+        📧 ocrownuniversity@gmail.com<br/>
+        🌐 www.ocrownuniversity.edu.ng<br/>
+        📍 OCROWN Estate, Alakia, Ibadan, Oyo State
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-card">
+      <span class="auth-label">Student Information Portal</span>
+      <h2>Sign In</h2>
+      <p>Enter your registered email address or matric number and password to access your portal.</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email Address or Matric Number</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="login-identifier" placeholder="e.g. OCU/2024/001 or email@gmail.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-password" placeholder="Enter your password" required/>
+          </div>
+        </div>
+        <div id="login-error" class="auth-error"></div>
+        <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;padding:13px;">Sign In to Portal</button>
+      </form>
+      <hr class="divider"/>
+      <div class="auth-footer">
+        <a id="forgot-link">Forgot your password?</a> &nbsp;·&nbsp; Support: <strong>+234 708 095 1392</strong>
+      </div>
+      <div style="margin-top:20px;padding:12px 14px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);font-size:12px;color:var(--text-muted);text-align:center;line-height:1.8;">
+        🔒 This portal is secured by OCROWN UNIVERSITY ICT Directorate.<br/>Unauthorized access is prohibited and punishable by law.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div id="forgot-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>🔑 Reset Password</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;">Enter your registered email to receive a password reset link from OCROWN UNIVERSITY Portal.</p>
+    <form id="forgot-form">
+      <div class="form-group"><label>Registered Email Address</label><input type="email" id="forgot-email" placeholder="Enter your email" required/></div>
+      <div class="modal-footer">
+        <button type="button" id="close-forgot" class="btn btn-outline">Cancel</button>
+        <button type="submit" class="btn btn-primary">Send Reset Link</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══ STUDENT PORTAL ═══ -->
+<div id="student-portal" class="hidden">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-crest">👑</div>
+        <div><div class="sidebar-uni-name">OCROWN UNIVERSITY</div><div class="sidebar-uni-sub">Student Portal</div></div>
+      </div>
+      <div class="sidebar-student-card">
+        <div class="student-avatar-circle student-initials">S</div>
+        <div class="sidebar-student-name" id="sidebar-name">—</div>
+        <div class="sidebar-student-matric" id="sidebar-matric">—</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navigation</div>
+      <div class="nav-item active" data-section="dashboard"><span class="nav-icon">🏠</span> Dashboard</div>
+      <div class="nav-item" data-section="payments"><span class="nav-icon">💳</span> Fees & Payments</div>
+      <div class="nav-item" data-section="results"><span class="nav-icon">📋</span> Academic Results</div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline logout-btn" style="width:100%;justify-content:center;color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);font-size:13px;">⬅ Sign Out</button>
+      <div style="text-align:center;margin-top:10px;font-size:10px;color:rgba(255,255,255,0.25);">© 2025 OCROWN UNIVERSITY</div>
+    </div>
+  </aside>
+
+  <div class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">👑</span><span style="font-family:var(--font-head);font-weight:800;color:#fff;font-size:14px;">OCROWN UNIVERSITY</span></div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </div>
+  <div id="mobile-menu" class="hidden">
+    <div class="nav-item" data-section="dashboard">🏠 Dashboard</div>
+    <div class="nav-item" data-section="payments">💳 Fees & Payments</div>
+    <div class="nav-item" data-section="results">📋 Academic Results</div>
+    <div style="margin-top:20px;"><button class="btn btn-outline logout-btn" style="width:100%;justify-content:center;color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);">⬅ Sign Out</button></div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;">
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-session">2024/2025 Session</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="btn btn-outline logout-btn" style="padding:7px 14px;font-size:13px;">Sign Out</button>
+      </div>
+    </div>
+    <div class="page-content">
+
+      <!-- DASHBOARD -->
+      <div id="section-dashboard" class="portal-section">
+        <div class="welcome-banner">
+          <div class="welcome-avatar-lg student-initials">S</div>
+          <div class="welcome-text">
+            <h2>Welcome, <span id="dash-name">Student</span></h2>
+            <p>OCROWN University Student Information Portal — 2024/2025 Academic Session</p>
+            <div class="welcome-session">📅 2024/2025 Academic Session</div>
+          </div>
+        </div>
+        <div class="announcement">
+          <div style="font-size:20px;margin-top:1px;">📢</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;color:var(--maroon);margin-bottom:2px;">University Notice</div>
+            <div style="font-size:13px;color:var(--text-muted);">All students are advised to clear outstanding school fees before the commencement of examinations. Contact the Bursary Office or call <strong>+234 708 095 1392</strong> for assistance.</div>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-card"><div class="info-card-icon">🎫</div><div class="info-card-label">Matric Number</div><div class="info-card-value" id="dash-matric" style="font-size:15px;">—</div></div>
+          <div class="info-card"><div class="info-card-icon">🏛️</div><div class="info-card-label">Faculty</div><div class="info-card-value" id="dash-faculty" style="font-size:13px;">—</div></div>
+          <div class="info-card"><div class="info-card-icon">📚</div><div class="info-card-label">Department</div><div class="info-card-value" id="dash-dept" style="font-size:13px;">—</div></div>
+          <div class="info-card"><div class="info-card-icon">🎓</div><div class="info-card-label">Current Level</div><div class="info-card-value" id="dash-level">—</div></div>
+          <div class="info-card"><div class="info-card-icon">📧</div><div class="info-card-label">Email Address</div><div class="info-card-value" id="dash-email" style="font-size:12px;word-break:break-all;">—</div></div>
+        </div>
+        <div class="section-header" style="margin-top:4px;">
+          <div><div class="section-title">Quick Access</div><div class="section-bar"></div></div>
+        </div>
+        <div class="quick-actions">
+          <button class="btn btn-primary nav-item" data-section="payments">💳 Pay School Fees</button>
+          <button class="btn btn-gold nav-item" data-section="results">📋 Check My Results</button>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div id="section-payments" class="portal-section hidden">
+        <div class="section-header">
+          <div><div class="section-title">School Fees & Payments</div><div class="section-bar"></div><div class="section-sub">2024/2025 Academic Session · OCROWN UNIVERSITY</div></div>
+        </div>
+        <div class="fee-grid">
+          <div class="fee-card highlight"><div class="fee-card-label">Total School Fees</div><div class="fee-card-value" id="fee-total">₦—</div></div>
+          <div class="fee-card"><div class="fee-card-label">Amount Paid</div><div class="fee-card-value" id="fee-paid" style="color:#2d7a4f;">₦—</div></div>
+          <div class="fee-card"><div class="fee-card-label">Outstanding Balance</div><div class="fee-card-value" id="fee-balance" style="color:var(--maroon);">₦—</div></div>
+          <div class="fee-card"><div class="fee-card-label">Payment Status</div><div style="margin-top:10px;"><span id="fee-status" class="status-badge">—</span></div></div>
+        </div>
+        <div class="pay-action-row">
+          <button id="pay-btn" class="btn btn-primary">💳 Make Payment via Paystack</button>
+          <div><div style="font-size:12px;color:var(--text-muted);">Amount Due:</div><div style="font-family:var(--font-head);font-weight:800;font-size:20px;color:var(--maroon);" id="pay-amount-display">—</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Payment History</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Transaction Reference</th><th>Amount Paid</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="payment-history-body"><tr><td colspan="4" class="empty-row">Loading payment records...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS -->
+      <div id="section-results" class="portal-section hidden">
+        <div class="section-header">
+          <div><div class="section-title">Academic Results</div><div class="section-bar"></div><div class="section-sub">Semester examination results · OCROWN UNIVERSITY</div></div>
+        </div>
+        <div id="results-container"><div class="empty-state"><div style="font-size:32px;">⏳</div><p>Loading results...</p></div></div>
+      </div>
+
+    </div>
+    <div class="portal-footer">
+      <strong>OCROWN UNIVERSITY</strong> · OCROWN Estate, Alakia, Ibadan, Oyo State, Nigeria<br/>
+      📞 +234 708 095 1392 · 📧 ocrownuniversity@gmail.com · 🌐 www.ocrownuniversity.edu.ng<br/>
+      "Truth, Excellence & Service to Humanity" · Est. 2000
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN PORTAL ═══ -->
+<div id="admin-portal" class="hidden">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <div class="sidebar-crest">👑</div>
+        <div><div class="sidebar-uni-name">OCROWN UNIVERSITY</div><div class="sidebar-uni-sub">Admin Control Panel</div></div>
+      </div>
+      <div class="sidebar-student-card" style="background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.25);">
+        <div style="font-size:11px;color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;">🛡️ Administrator</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.5);">Full System Access</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Administration</div>
+      <div class="admin-nav-item nav-item active" data-admin="admin-overview"><span class="nav-icon">📊</span> Overview</div>
+      <div class="admin-nav-item nav-item" data-admin="admin-add-student"><span class="nav-icon">➕</span> Register Student</div>
+      <div class="admin-nav-item nav-item" data-admin="admin-students"><span class="nav-icon">👥</span> All Students</div>
+      <div class="admin-nav-item nav-item" data-admin="admin-payments"><span class="nav-icon">💰</span> All Payments</div>
+      <div class="admin-nav-item nav-item" data-admin="admin-results"><span class="nav-icon">📤</span> Upload Results</div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline logout-btn" style="width:100%;justify-content:center;color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.2);font-size:13px;">⬅ Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;"><div class="topbar-title">Admin Dashboard</div><div class="topbar-session">OCROWN UNIVERSITY</div></div>
+      <button class="btn btn-outline logout-btn" style="padding:7px 14px;font-size:13px;">Sign Out</button>
+    </div>
+    <div class="page-content">
+
+      <!-- OVERVIEW -->
+      <div id="admin-overview" class="admin-section">
+        <div class="section-header"><div><div class="section-title">System Overview</div><div class="section-bar"></div><div class="section-sub">Real-time statistics · OCROWN UNIVERSITY</div></div></div>
+        <div class="admin-stat-grid">
+          <div class="admin-stat"><div class="admin-stat-icon">👥</div><div class="admin-stat-value" id="stat-students">—</div><div class="admin-stat-label">Registered Students</div></div>
+          <div class="admin-stat gold-top"><div class="admin-stat-icon">💰</div><div class="admin-stat-value" id="stat-revenue" style="font-size:18px;">—</div><div class="admin-stat-label">Total Revenue</div></div>
+          <div class="admin-stat green-top"><div class="admin-stat-icon">🧾</div><div class="admin-stat-value" id="stat-payments">—</div><div class="admin-stat-label">Transactions</div></div>
+          <div class="admin-stat"><div class="admin-stat-icon">📋</div><div class="admin-stat-value" id="stat-results">—</div><div class="admin-stat-label">Results Uploaded</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">University Profile</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;font-size:13px;">
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">University</div>OCROWN UNIVERSITY</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Location</div>OCROWN Estate, Alakia, Ibadan, Oyo State</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Phone</div>+234 708 095 1392</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Email</div>ocrownuniversity@gmail.com</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Website</div>www.ocrownuniversity.edu.ng</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Founded</div>2000</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Motto</div>"Truth, Excellence & Service to Humanity"</div>
+            <div><div style="font-size:10px;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted);font-weight:700;margin-bottom:3px;">Current Session</div>2024/2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REGISTER STUDENT -->
+      <div id="admin-add-student" class="admin-section hidden">
+        <div class="section-header"><div><div class="section-title">Register New Student</div><div class="section-bar"></div><div class="section-sub">Creates a student record and login account simultaneously</div></div></div>
+        <div class="panel" style="max-width:700px;">
+          <form id="add-student-form">
+            <div class="form-row">
+              <div class="form-group"><label>Full Name (Surname First)</label><input type="text" id="new-fullname" placeholder="e.g. ADEYEMI John Oluwaseun" required/></div>
+              <div class="form-group"><label>Matric Number</label><input type="text" id="new-matric" placeholder="e.g. OCU/2024/001" required/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Email Address</label><input type="email" id="new-email" placeholder="student@gmail.com" required/></div>
+              <div class="form-group"><label>Login Password</label><input type="text" id="new-password" placeholder="Minimum 6 characters" required minlength="6"/></div>
+            </div>
+            <div class="form-group"><label>Faculty</label><input type="text" id="new-faculty" placeholder="e.g. Faculty of Science" required/></div>
+            <div class="form-group">
+              <label>Department</label>
+              <select id="new-dept" required>
+                <option value="">— Select Department —</option>
+                <optgroup label="Faculty of Science"><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Biochemistry</option><option>Microbiology</option><option>Statistics</option><option>Industrial Chemistry</option><option>Geology</option></optgroup>
+                <optgroup label="Faculty of Engineering & Technology"><option>Electrical/Electronics Engineering</option><option>Civil Engineering</option><option>Mechanical Engineering</option><option>Chemical Engineering</option><option>Computer Engineering</option><option>Agricultural Engineering</option><option>Petroleum Engineering</option><option>Telecommunications Engineering</option><option>Biomedical Engineering</option><option>Environmental Engineering</option></optgroup>
+                <optgroup label="Faculty of Medicine & Health Sciences"><option>Medicine & Surgery (MBBS)</option><option>Pharmacy</option><option>Nursing Science</option><option>Medical Laboratory Science</option><option>Physiotherapy</option><option>Dentistry</option><option>Radiography</option><option>Public Health</option><option>Optometry</option><option>Anatomy</option><option>Physiology</option></optgroup>
+                <optgroup label="Faculty of Law"><option>Law (LL.B)</option><option>International Law & Diplomacy</option></optgroup>
+                <optgroup label="Faculty of Arts & Humanities"><option>English Language</option><option>Yoruba</option><option>Hausa</option><option>Igbo</option><option>History & International Studies</option><option>Philosophy</option><option>Linguistics</option><option>Theatre Arts</option><option>Mass Communication</option><option>French</option><option>Arabic</option><option>Religious Studies</option></optgroup>
+                <optgroup label="Faculty of Social Sciences"><option>Economics</option><option>Political Science</option><option>Sociology</option><option>Psychology</option><option>Geography</option><option>Criminology & Security Studies</option><option>Social Work</option><option>International Relations</option><option>Demography & Social Statistics</option></optgroup>
+                <optgroup label="Faculty of Management Sciences"><option>Business Administration</option><option>Accounting</option><option>Banking & Finance</option><option>Marketing</option><option>Human Resource Management</option><option>Public Administration</option><option>Entrepreneurship</option><option>Insurance</option><option>Actuarial Science</option><option>Office Technology & Management</option></optgroup>
+                <optgroup label="Faculty of Education"><option>Education & Biology</option><option>Education & Chemistry</option><option>Education & Physics</option><option>Education & Mathematics</option><option>Education & Computer Science</option><option>Education & English</option><option>Education & Economics</option><option>Educational Management</option><option>Guidance & Counselling</option><option>Early Childhood Education</option><option>Special Education</option><option>Library & Information Science</option></optgroup>
+                <optgroup label="Faculty of Agriculture"><option>Agronomy</option><option>Animal Science</option><option>Agricultural Economics</option><option>Soil Science</option><option>Horticulture</option><option>Forestry & Wildlife</option><option>Fisheries & Aquaculture</option><option>Food Science & Technology</option><option>Agricultural Extension</option></optgroup>
+                <optgroup label="Faculty of Environmental Sciences"><option>Architecture</option><option>Urban & Regional Planning</option><option>Estate Management</option><option>Building Technology</option><option>Quantity Surveying</option><option>Surveying & Geoinformatics</option><option>Fine & Applied Arts</option><option>Industrial Design</option></optgroup>
+                <optgroup label="Faculty of Pharmaceutical Sciences"><option>Pharmacology</option><option>Pharmaceutics</option><option>Pharmaceutical Chemistry</option><option>Clinical Pharmacy</option></optgroup>
+                <optgroup label="Faculty of Veterinary Medicine"><option>Veterinary Medicine (DVM)</option><option>Animal Production</option></optgroup>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Level</label>
+                <select id="new-level" required>
+                  <option value="">Select Level</option>
+                  <option value="100">100 Level</option><option value="200">200 Level</option>
+                  <option value="300">300 Level</option><option value="400">400 Level</option>
+                  <option value="500">500 Level</option><option value="600">600 Level</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Total School Fees (₦)</label><input type="number" id="new-fees" value="150000" required/></div>
+            </div>
+            <div style="background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--text-muted);">
+              💡 Clicking <strong style="color:var(--maroon);">"Register Student"</strong> will automatically create a Firebase login account for this student.
+            </div>
+            <button type="submit" id="add-student-btn" class="btn btn-primary">➕ Register Student & Create Login</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ALL STUDENTS -->
+      <div id="admin-students" class="admin-section hidden">
+        <div class="section-header"><div><div class="section-title">All Students</div><div class="section-bar"></div></div></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Full Name</th><th>Matric No.</th><th>Faculty</th><th>Department</th><th>Level</th><th>Email</th><th>Action</th></tr></thead>
+              <tbody id="admin-students-body"><tr><td colspan="7" class="empty-row">Loading students...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div id="admin-payments" class="admin-section hidden">
+        <div class="section-header"><div><div class="section-title">All Payments</div><div class="section-bar"></div></div></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Matric Number</th><th>Amount Paid</th><th>Reference</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody id="admin-payments-body"><tr><td colspan="5" class="empty-row">Loading payments...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPLOAD RESULTS -->
+      <div id="admin-results" class="admin-section hidden">
+        <div class="section-header"><div><div class="section-title">Upload Results</div><div class="section-bar"></div><div class="section-sub">Add examination results for students</div></div></div>
+        <div class="panel" style="max-width:700px;">
+          <form id="upload-result-form">
+            <div class="form-group"><label>Select Student</label><select id="result-student-select" required><option value="">Loading students...</option></select></div>
+            <div class="form-row">
+              <div class="form-group"><label>Course Code</label><input type="text" id="result-code" placeholder="e.g. CSC 201" required/></div>
+              <div class="form-group"><label>Credit Units</label><input type="number" id="result-unit" placeholder="3" min="1" max="6" required/></div>
+            </div>
+            <div class="form-group"><label>Course Title</label><input type="text" id="result-title" placeholder="e.g. Data Structures and Algorithms" required/></div>
+            <div class="form-row">
+              <div class="form-group"><label>Score (%)</label><input type="number" id="result-score" placeholder="e.g. 75" min="0" max="100" required/></div>
+              <div class="form-group"><label>Semester</label><select id="result-semester" required><option value="">Select</option><option>First</option><option>Second</option></select></div>
+            </div>
+            <div class="form-group"><label>Academic Session</label><input type="text" id="result-session" placeholder="e.g. 2024/2025" required/></div>
+            <div style="background:var(--gold-pale);border:1px solid var(--gold);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--text-muted);">
+              📊 Grade Scale: <strong style="color:var(--maroon);">A</strong>(70–100) · <strong style="color:var(--maroon);">B</strong>(60–69) · <strong style="color:var(--maroon);">C</strong>(50–59) · <strong style="color:var(--maroon);">D</strong>(45–49) · <strong style="color:var(--maroon);">E</strong>(40–44) · <strong style="color:var(--maroon);">F</strong>(0–39)
+            </div>
+            <button type="submit" id="upload-result-btn" class="btn btn-primary">📤 Upload Result</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+    <div class="portal-footer">
+      <strong>OCROWN UNIVERSITY</strong> Admin Portal · OCROWN Estate, Alakia, Ibadan, Oyo State · +234 708 095 1392
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="edit-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>✎ Edit Student Record</h3>
+    <form id="edit-student-form">
+      <input type="hidden" id="edit-id"/>
+      <div class="form-group"><label>Full Name</label><input type="text" id="edit-fullname" required/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Matric Number</label><input type="text" id="edit-matric" required/></div>
+        <div class="form-group"><label>Level</label>
+          <select id="edit-level" required>
+            <option value="100">100 Level</option><option value="200">200 Level</option>
+            <option value="300">300 Level</option><option value="400">400 Level</option>
+            <option value="500">500 Level</option><option value="600">600 Level</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Faculty</label><input type="text" id="edit-faculty" required/></div>
+      <div class="form-group"><label>Department</label><input type="text" id="edit-dept" required/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="edit-email" required/></div>
+      <div class="form-group"><label>Total Fees (₦)</label><input type="number" id="edit-fees" required/></div>
+      <div class="modal-footer">
+        <button type="button" id="close-edit-modal" class="btn btn-outline">Cancel</button>
+        <button type="submit" id="edit-student-btn" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+</body>
+</html>
